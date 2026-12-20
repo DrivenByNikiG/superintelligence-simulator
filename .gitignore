@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.cache/
+out/
+uploads/
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+.env*
+*.log
+
+/codex-build.zip

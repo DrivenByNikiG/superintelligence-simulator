@@ -1,0 +1,163 @@
+/* Warm metal rules tie the controls, results and analysis together. */
+.board .card {border-color:#ded5c2; box-shadow:0 2px 6px #53391606}
+.modes .mode-short {display:none}
+@media(min-width:375px) and (max-width:900px) {
+  .mast .brand .stamp {display:inline; padding-left:8px; margin-left:2px; font-size:11px}
+}
+@media(max-width:480px) {
+  .model-titlebar .eyebrow {letter-spacing:.09em; font-size:9px; line-height:1.4}
+}
+@media(max-width:639.98px) {
+  .intro .modes {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; gap:2px}
+  .modes .mode-long {display:none}
+  .modes .mode-short {display:inline}
+  .intro .modes button {white-space:nowrap; min-height:38px; font-size:12.5px; padding:8px 3px}
+}
+
+/* The web and standalone charts share one rail. Drawer tabs retain their simpler treatment. */
+.plot-card .plot-tabs, #chart-tabs {
+  display:grid; grid-template-columns:1.16fr 1.1fr 1fr 1fr 1.05fr 1fr 1fr;
+  gap:2px; margin-top:10px; padding:3px;
+  border-radius:13px; border:1px solid #e7decb; background:#f7f4ec
+}
+.plot-card .plot-tabs button, #chart-tabs button {
+  margin:0; min-height:31px; padding:5px 8px;
+  border:1px solid transparent; border-radius:9px;
+  color:#4c505a; font-size:12.5px; font-weight:550; line-height:1.3; white-space:nowrap;
+  transition:background-color .16s ease, color .16s ease, box-shadow .16s ease, border-color .16s ease
+}
+.plot-card .plot-tabs button:hover, #chart-tabs button:hover {background:#fffaf0; color:#745017}
+.plot-card .plot-tabs button[aria-pressed=true], #chart-tabs button[aria-pressed=true] {
+  color:#704b0d; font-weight:650; border-color:#dfcca3; background:#fffefa;
+  box-shadow:0 1px 2px #6a47141a, 0 3px 7px #6a47140d
+}
+.plot-card .plot-tabs button:focus-visible, #chart-tabs button:focus-visible {outline-offset:1px}
+#chart .plot-title {line-height:1.25}
+#chart-card:has(.drivers-view,.victory-map) #chart-tabs {margin-bottom:0}
+.plot-card {padding-bottom:12px}
+.plot-card .plot-heading {margin:12px 0 9px}
+.plot-card .plot-area {position:relative; height:clamp(202px,23.6vh,250px); cursor:crosshair}
+.plot-card .plot-legend {margin-top:3px}
+.plot-guide {position:absolute; right:18px; border-top:1px dashed #8f734c66; pointer-events:none}
+.plot-card .recharts-tooltip-wrapper {z-index:3}
+.plot-card .plot-tip {background:#fffdf8fa; border-color:#dcc99f; box-shadow:0 6px 24px #49351818}
+.plot-card .plot-tip strong {display:block; border-bottom:1px solid #e8ddc8; padding-bottom:5px; color:#785821; letter-spacing:.03em}
+.plot-card .recharts-active-dot circle {filter:drop-shadow(0 0 2px #33281f30)}
+.plot-card .recharts-line-curve,
+.plot-card .recharts-area-curve,
+.plot-card .recharts-area-area {clip-path:inset(-8px var(--reveal) -8px -8px) view-box}
+.plot-card .partial .recharts-active-dot,
+.plot-card .partial .recharts-tooltip-cursor {clip-path:inset(-8px calc(var(--reveal) - 7px) -8px -8px) view-box}
+.plot-card .revealing :is(.recharts-line-curve,.recharts-area-curve,.recharts-area-area) {transition:clip-path .3s linear}
+.plot-card .revealing .recharts-reference-dot-dot {transition:cx .3s linear, cy .3s linear}
+
+.decade {
+  display:grid; grid-template-columns:126px minmax(0,1fr) 62px 28px;
+  gap:13px; align-items:center; min-width:0;
+  margin-top:7px; padding-top:7px; border-top:1px solid #e9e2d2;
+  font-size:12px; font-weight:570; color:#644511; font-variant-numeric:tabular-nums
+}
+.decade:empty {min-height:38px}
+.decade button {
+  display:inline-flex; gap:6px; justify-content:center; align-items:center;
+  height:30px; border-radius:16px; color:#795518; white-space:nowrap
+}
+#play-decade {border:1px solid #ddc899; background:#fcf7eb}
+#play-decade:hover, #time-end:enabled:hover {background:#f6eaca; color:#523809}
+#play-decade:focus-visible, #time-end:focus-visible {outline-offset:2px}
+.time-track {position:relative; display:flex; align-items:center; min-width:0}
+.time-track input {
+  margin:0; padding:11px 0; appearance:none; height:25px;
+  background-clip:content-box!important; width:100%; min-width:0; position:relative;
+  border:0; border-radius:8px; accent-color:#ad7f30
+}
+.time-track input::-webkit-slider-thumb {appearance:none; width:13px; height:13px; border-radius:50%; border:2px solid #9b6c1c; background:white; box-shadow:0 1px 3px #4f38142a}
+.time-track input::-moz-range-thumb {width:10px; height:10px; border-radius:50%; border:2px solid #9b6c1c; background:white}
+.time-marks {position:absolute; inset:0 6.5px; pointer-events:none}
+.time-marks i {position:absolute; top:50%; background:#9b712e; width:7px; height:7px; transform:translate(-50%,-50%) rotate(45deg)}
+.time-date {color:#383a3d; text-align:right; white-space:nowrap}
+.time-event {
+  position:absolute; bottom:calc(100% + 4px); z-index:5; text-align:center;
+  border:1px solid #d2b675; box-shadow:0 2px 8px #57320012; border-radius:7px;
+  background:#fff9e9; padding:5px 10px; font-size:11px; line-height:1.35;
+  transform:translateX(-50%); width:max-content; max-width:min(250px,100%); pointer-events:none
+}
+.plot-card .time-event {bottom:calc(100% + 44px)}
+.model-end {gap:3px 14px; flex-wrap:wrap}
+.model-end button {justify-content:center}
+.executive {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+  margin:9px 0 0; border-block:1px solid #e4d9bc;
+  background:linear-gradient(98deg,#fcf7e9,#fcfaf4); padding:6px 0 8px;
+  font-size:11px; color:#37362f; line-height:1.36; font-variant-numeric:tabular-nums
+}
+.executive > div {min-width:0; padding:0 clamp(10px,1.9cqw,22px)}
+.executive .exec-caption {
+  grid-column:1/-1; display:flex; justify-content:space-between; gap:5px; flex-wrap:wrap;
+  margin-bottom:4px; color:#694910; font-size:10px; font-weight:650; letter-spacing:.055em; text-transform:uppercase
+}
+.executive > div:nth-child(n+3) {border-left:1px solid #e2d7be}
+.executive b {display:block; color:#805815; font-size:clamp(15px,1.9cqw,21px); font-weight:620; white-space:nowrap; letter-spacing:-.025em}
+.executive small {display:block; color:#40434c; font-weight:500; font-size:10.5px; overflow-wrap:anywhere}
+.metrics b,.executive b {animation:settle-number .24s ease-out both}
+@keyframes settle-number {from{transform:translateY(2px);opacity:.64}to{transform:none;opacity:1}}
+.is-comparing .metrics {margin:9px 0}
+.is-comparing .metrics .counts b {font-size:clamp(27px,3.6cqw,42px)}
+.is-comparing .score-top {row-gap:4px}
+@container (max-width:760px) {
+  .plot-card .plot-tabs,#chart-tabs {display:flex; flex-wrap:wrap}
+  .plot-card .plot-tabs button,#chart-tabs button {
+    flex:1 0 22%; min-width:0; min-height:36px; padding:5px 1px;
+    font-size:clamp(10.5px,3.35cqw,12px); letter-spacing:-.015em; white-space:normal
+  }
+  .plot-card .plot-tabs button:first-child,#chart-tabs button:first-child {flex-basis:26%}
+  .plot-card .plot-tabs button:nth-child(n+5),#chart-tabs button:nth-child(n+5) {flex-basis:30%}
+  .executive {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}
+  .executive > div:nth-child(5) {border-left:0}
+}
+@container (max-width:510px) {
+  .executive {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:9px;padding-block:10px}
+  .executive .exec-caption {font-size:9px; margin-bottom:0}
+  .executive > div:nth-child(2) {grid-column:1/-1;display:flex;align-items:baseline;gap:5px 10px;flex-wrap:wrap}
+  .executive > div:nth-child(2) b {order:3;margin-left:auto}
+  .executive > div:nth-child(2) small {font-size:11px}
+  .executive > div:nth-child(n+3) {border-left:0}
+  .executive > div:nth-child(4),.executive > div:nth-child(6) {border-left:1px solid #e2d7be}
+  .plot-card .plot-area {height:206px}
+  .decade {grid-template-columns:32px minmax(0,1fr) 58px 24px;gap:8px}
+  #play-decade span {display:none}
+  .time-event {left:50%!important;max-width:calc(100% + 36px)}
+  .plot-card .time-event {bottom:calc(100% + 96px)}
+}
+@media(max-width:580px) {
+  .model-end {display:grid; grid-template-columns:minmax(0,1fr); padding-block:8px}
+  .model-end button {min-height:34px}
+}
+@media(min-width:1231px) and (max-height:940px) {
+  .intro {padding-block:13px 11px}
+  .presets {margin-bottom:12px}
+  .scores {padding-top:10px}
+  .metrics {margin:7px 0}
+  .metrics>div {row-gap:4px}
+  .outlook-details {padding-block:5px}
+  .outlook-sensitivity>div {padding-block:6px}
+  .sensitivity :is(td,th) {padding-block:1.5px}
+  .plot-card .plot-area {height:clamp(172px,20vh,188px)}
+  .plot-card .plot-heading {margin:8px 0 5px}
+  .plot-legend button {min-height:28px}
+  .plot-card .plot-tabs,#chart-tabs {margin-top:8px}
+  .plot-card .plot-tabs button,#chart-tabs button {min-height:29px; padding-block:4px}
+  #chart .plot-legend {margin:6px 0}
+  #chart-card #chart-tabs {margin-bottom:7px}
+  .decade {margin-top:4px;padding-top:5px}
+  .is-comparing .plot-card .plot-area {height:176px}
+  .is-comparing .executive {margin-top:7px;padding-block:5px 6px}
+  .is-comparing .metrics {margin:8px 0}
+  .is-comparing .drivers-trigger {min-height:26px}
+  .is-comparing .victory-frame {grid-template-rows:186px auto}
+}
+@media(prefers-reduced-motion:reduce) {
+  .metrics b,.executive b {animation:none}
+  .plot-card .plot-tabs button,#chart-tabs button {transition:none}
+  .plot-card .revealing :is(.recharts-line-curve,.recharts-area-curve,.recharts-area-area,.recharts-reference-dot-dot) {transition:none}
+}

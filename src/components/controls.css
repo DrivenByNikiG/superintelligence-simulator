@@ -1,0 +1,122 @@
+/* The label gives up space first. Values retain their units as one token. */
+.slider > .row:first-child { align-items:center; gap:7px; }
+.slider label { min-width:0; overflow-wrap:anywhere; text-wrap:pretty; }
+.slider .tip-wrap { flex:none; }
+.slider .hint { color:#5f6772; }
+.slider output,
+.advanced-grid .slider output {
+  flex:0 0 auto;
+  min-width:max-content;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  color:#805714;
+  line-height:1.4;
+  text-align:right;
+}
+.slider .extents { color:#515865; font-weight:500; }
+.slider .extents > span:not(.slider-sources),
+.slider .extents button { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.advanced-grid .extents { gap:6px; }
+.advanced-grid .extents button { font-size:11.5px; gap:5px; }
+.advanced-grid .slider > .row:not(:first-child) {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:5px 12px;
+  margin-top:9px;
+}
+.advanced-grid .slider .slider-sources { justify-content:flex-start; }
+.advanced-grid .slider > .row > small {
+  color:#565d68; white-space:nowrap; font-size:11.5px; line-height:1.45;
+}
+.slider .reference { border:1px solid; padding-block:1px; }
+.slider .reference.guidance { color:#775113; background:#fbf0d7; border-color:#ead8af; }
+.slider .reference.filing { color:#185742; background:#e1f2eb; border-color:#bfdfd3; }
+
+/* Native thumb centers travel along the rail inset by half a thumb. */
+.slider-track { position:relative; margin:5px 8px 0; height:24px; }
+.slider-track .default-tick {
+  position:absolute;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:2px; height:12px;
+  border-radius:1px;
+  pointer-events:none;
+  background:#846123;
+}
+.slider .slider-track input[type=range] {
+  --ring-shadow:inset 0 0 0 2px white, 0 1px 3px #533a1526, 0 0 0 0 #b4842b00;
+  position:relative;
+  box-sizing:border-box;
+  width:calc(100% + 16px);
+  height:24px;
+  padding:10px 0;
+  border:0;
+  margin:0 -8px;
+  background-clip:content-box !important; /* Constrain the inline fill to the 4px rail. */
+  accent-color:#ac7924;
+  cursor:grab;
+}
+.slider .slider-track input[type=range]:hover {
+  --ring-shadow:inset 0 0 0 2px white, 0 1px 4px #533a1530, 0 0 0 4px #b4842b21;
+}
+.slider .slider-track input[type=range]:focus-visible {
+  outline:1px solid #bf974b85;
+  outline-offset:1px;
+  --ring-shadow:inset 0 0 0 2px white, 0 0 0 2px white, 0 0 0 4px #b4842b80;
+}
+.slider .slider-track input[type=range]:active { cursor:grabbing; }
+.slider .slider-track input[type=range]::-webkit-slider-thumb {
+  box-sizing:border-box; appearance:none; width:16px; height:16px; border-radius:50%;
+  background:#fff9ec; border:2px solid #a77421; box-shadow:var(--ring-shadow);
+  transition:box-shadow 160ms ease,background 160ms ease;
+}
+.slider .slider-track input[type=range]::-moz-range-thumb {
+  box-sizing:border-box; width:16px; height:16px; border-radius:50%;
+  background:#fff9ec; border:2px solid #a77421; box-shadow:var(--ring-shadow);
+  transition:box-shadow 160ms ease,background 160ms ease;
+}
+.slider .slider-track input[type=range]:active::-webkit-slider-thumb { background:#be8d34; }
+.slider .slider-track input[type=range]:active::-moz-range-thumb { background:#be8d34; }
+@media(max-width:650px) {
+  .slider-track { margin-top:2px; }
+  .advanced-grid .slider > .row:first-child { min-height:0; }
+}
+@media(max-width:365px) {
+  .advanced-grid .slider .extents { font-size:10px; gap:4px; }
+  .advanced-grid .slider .extents button { font-size:10px; gap:3px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .slider .slider-track input[type=range]::-webkit-slider-thumb { transition:none; }
+  .slider .slider-track input[type=range]::-moz-range-thumb { transition:none; }
+}
+
+/* Both choice controls share the same hit area, even with a long plan name. */
+.slider .modes {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  width:100%;
+  align-items:stretch;
+  margin-top:7px;
+  gap:3px;
+}
+.slider .modes button {
+  min-width:0;
+  font-size:12px;
+  padding:7px 6px;
+  text-wrap:balance;
+}
+#apollo_lease_treatment button {font-size:11.5px;padding:6px 4px}
+.plan-source {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px;margin-top:6px}
+.plan-source .tiny {font-size:11px}
+@media(min-width:901px) {
+  .controls {padding-block:15px}
+  .controls>.row {padding-bottom:12px}
+  .controls .slider {padding-block:9px}
+  .controls .advanced-link {padding-top:12px}
+}
+@media(min-width:1231px) and (max-height:940px) {
+  .controls .slider {padding-block:7px}
+  .controls .slider-track {margin-top:3px}
+}

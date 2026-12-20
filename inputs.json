@@ -1,0 +1,1728 @@
+{
+  "schema_version": "2.3.2",
+  "as_of_date": "2026-12-19",
+  "horizon": {
+    "start_quarter": "2027Q1",
+    "end_quarter": "2036Q4",
+    "total_quarters": 40,
+    "calibration_anchor_quarter": "2026Q3",
+    "year_end_2026_quarter": "2026Q4",
+    "balance_sheet_date": "2026-09-30"
+  },
+  "tag_legend": {
+    "SEC Filing": "Directly from an SEC filing (10-Q, 8-K Ex. 99.1, S-1/424(b)(4)) or direct arithmetic on filed figures.",
+    "Reported": "Credible press report, earnings call, investor summit, official press release, or market close data.",
+    "Assumption / Slider": "Not publicly disclosed; transparent user-adjustable default with explicit rationale.",
+    "Model estimate": "Scenario calibration based on reported figures or a stated assumption."
+  },
+  "entities": {
+    "spacex": {
+      "name": "SpaceX",
+      "ticker": "$SPCX",
+      "public_since": "2026-06",
+      "financials": {
+        "q3_2026_revenue_b": {
+          "value": 14.575,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K Ex. 99.1 (Oct 20, 2026)",
+          "notes": "+161% YoY from $5.576B; Q2 2026 was $7.814B"
+        },
+        "m9_2026_revenue_b": {
+          "value": 27.083,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K Ex. 99.1 (Oct 20, 2026)",
+          "notes": "vs $13.714B in 9M 2025"
+        },
+        "q3_2026_si_revenue_b": {
+          "value": 7.56,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K Ex. 99.1 (Oct 20, 2026)",
+          "notes": "SI solutions & infra $7.022B + advertising $538M; Q2 2026 was $2.561B"
+        },
+        "q3_2026_connectivity_revenue_b": {
+          "value": 5.248,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K Ex. 99.1 (Oct 20, 2026)",
+          "notes": "Operating income $2.367B"
+        },
+        "q3_2026_space_revenue_b": {
+          "value": 1.767,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K Ex. 99.1 (Oct 20, 2026)"
+        },
+        "q3_2026_operating_income_b": {
+          "value": 2.791,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K Ex. 99.1 (Oct 20, 2026)",
+          "notes": "19.1% operating margin (derived); SI op income $431M incl. $1.2B Cursor SBC"
+        },
+        "q3_2026_adj_ebitda_b": {
+          "value": 8.809,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K Ex. 99.1 (Oct 20, 2026)",
+          "notes": "Non-GAAP reconciled in release"
+        },
+        "q3_2026_capex_b": {
+          "value": 19.593,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K Ex. 99.1 (Oct 20, 2026)",
+          "notes": "SI $16.444B, Space $1.606B, Connectivity $1.543B"
+        },
+        "m9_2026_capex_b": {
+          "value": 48.069,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K Ex. 99.1 (Oct 20, 2026)",
+          "notes": "SI $39.995B"
+        },
+        "q4_2026_capex_guidance_low_b": {
+          "value": 35,
+          "unit": "USD_B",
+          "tag": "Reported",
+          "source": "Wells Fargo TMT Summit (Dec 8, 2026)",
+          "notes": "Guided Q4 2026 CapEx jumping to $35B-$40B"
+        },
+        "q4_2026_capex_guidance_high_b": {
+          "value": 40,
+          "unit": "USD_B",
+          "tag": "Reported",
+          "source": "Wells Fargo TMT Summit (Dec 8, 2026)"
+        },
+        "m9_2026_operating_cash_flow_b": {
+          "value": 13.097,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K Ex. 99.1 (Oct 20, 2026)"
+        },
+        "cash_and_marketable_securities_b": {
+          "value": 89.855,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 Form 10-Q (Oct 22, 2026)",
+          "notes": "$51.294B cash + $38.561B securities at September 30, 2026. The model uses the same Q3 cut-off for each lab, with no Q4 burn adjustment."
+        },
+        "total_debt_and_leases_b": {
+          "value": 38.844,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 Form 10-Q (Oct 22, 2026)",
+          "notes": "$2.698B current + $36.146B long-term; related-party $12.897B"
+        },
+        "apollo_gpu_lease_facility_b": {
+          "value": 51.3,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Form 8-K (Dec 4, 2026)",
+          "notes": "Committed after Q3. The simulation recognizes matched equipment rights and lease principal at the start of 2027. $51.3B over 20 quarters implies $2.565B of principal each quarter plus 8.28% annual interest on the remaining balance."
+        },
+        "apollo_gpu_lease_rate_pct": {
+          "value": 8.28,
+          "unit": "pct",
+          "tag": "SEC Filing",
+          "source": "SpaceX Form 8-K (Dec 4, 2026)"
+        },
+        "ipo_net_proceeds_b": {
+          "value": 85.675,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 Form 10-Q Cash Flow Statement",
+          "notes": "Gross w/ greenshoe $86.25B at $135/sh"
+        },
+        "market_cap_t": {
+          "value": 2.07,
+          "unit": "USD_T",
+          "tag": "Reported",
+          "source": "StockAnalysis (close $152.41, Dec 17, 2026)"
+        }
+      },
+      "compute_and_orbital": {
+        "nameplate_gw_2026q3": {
+          "value": 1.7,
+          "unit": "GW",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K & 10-Q",
+          "notes": "Up from 1.4 GW Q2'26 and 0.6 GW Q3'25; excludes cooling/facility overhead"
+        },
+        "guided_gw_2026q4": {
+          "value": 3,
+          "unit": "GW",
+          "tag": "Reported",
+          "source": "Wells Fargo TMT Summit (Dec 8, 2026)",
+          "notes": "Guided to ~3 GW compute by end of 2026"
+        },
+        "guided_incremental_gw_2027": {
+          "value": 10,
+          "unit": "GW",
+          "tag": "Reported",
+          "source": "Wells Fargo TMT Summit (Dec 8, 2026)",
+          "notes": "The guided 10 GW of additions would bring year-end capacity to 13 GW. The separate funding estimate supports 6.10 GW of additions at $33/W."
+        },
+        "guided_gw_2027q4": {
+          "value": 13,
+          "unit": "GW",
+          "tag": "Reported",
+          "source": "Wells Fargo TMT Summit (Dec 8, 2026)"
+        },
+        "guided_power_visibility_gw_2027q4": {
+          "value": 20,
+          "unit": "GW",
+          "tag": "Reported",
+          "source": "Wells Fargo TMT Summit (Dec 8, 2026)",
+          "notes": "Targeting visibility to 20 GW on the power side by end of 2027"
+        },
+        "terrestrial_cost_per_watt_usd": {
+          "value": 33,
+          "unit": "USD_per_W",
+          "tag": "Reported",
+          "source": "CFO Bret Johnsen, TomorrowX Summit (Nov 25, 2026)",
+          "notes": "Low to mid-$30/W vs $50-$60/W industry"
+        },
+        "industry_terrestrial_cost_per_watt_usd": {
+          "value": 55,
+          "unit": "USD_per_W",
+          "tag": "Reported",
+          "source": "CFO Bret Johnsen, TomorrowX Summit (Nov 25, 2026)",
+          "notes": "Industry benchmark $50-$60/W"
+        },
+        "orbital_ramp_start_year": {
+          "value": 2028,
+          "unit": "year",
+          "tag": "Reported",
+          "source": "CFO Bret Johnsen (Nov 25 & Dec 8, 2026)",
+          "notes": "Constellation ramp starts 2028; meaningful GW volume in 2029"
+        },
+        "leased_compute_share_2026q4_pct": {
+          "value": 35,
+          "unit": "pct",
+          "tag": "Assumption / Slider",
+          "source": "Not publicly disclosed as GW %; calibrated to Anthropic ~$3.1B/mo contract on ~3 GW YE26 fleet",
+          "notes": "ARK models 19% leased in 2028, peaking 35% in 2030"
+        },
+        "funded_build_ceiling_2027_gw": {
+          "value": 6.1,
+          "unit": "GW",
+          "tag": "Model estimate",
+          "source": "2027 funding bridge at $33/W including the full Apollo equipment facility",
+          "notes": "10 GW costs $330B. $150B planned cash CapEx + $51.3B Apollo equipment = $201.3B, or 6.10 GW at $33/W. The $128.7B shortfall equals 3.90 GW. With 3 GW at opening the maximum standalone plan reaches 9.10 GW versus 13 GW guided. Delivery depends on available funds and chip supply. Unapplied equipment credit carries into 2028. Inside the $150B plan, $98.7B of cash and $51.3B of equipment support up to 4.55 GW."
+        }
+      },
+      "contracts_and_distribution": {
+        "customer_b_rev_share_q3_pct": {
+          "value": 34.5,
+          "unit": "pct",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 Form 10-Q Concentration Note",
+          "notes": "24.2% of 9M 2026 revenue; ~$5.03B in Q3 2026 (derived); Bloomberg identifies Customer B as Anthropic"
+        },
+        "anthropic_contract_max_b": {
+          "value": 120.5,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Anthropic 424(b)(4) Prospectus (Nov 18, 2026)",
+          "notes": "Into 2029; ~$3.1B/mo at full delivery (expected Dec 2026); 90-day cancel after Jan/Mar 2027"
+        },
+        "anthropic_monthly_runrate_b": {
+          "value": 3.1,
+          "unit": "USD_B_per_mo",
+          "tag": "SEC Filing",
+          "source": "Anthropic 424(b)(4) Prospectus (Nov 18, 2026)",
+          "notes": "~$9.3B/quarter at full delivery"
+        },
+        "starlink_consumer_subs_m": {
+          "value": 13.6,
+          "unit": "millions",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K Ex. 99.1",
+          "notes": "+1.6M QoQ; $69/mo ARPU; plus hundreds of thousands enterprise"
+        },
+        "launches_q3_2026": {
+          "value": 35,
+          "unit": "launches",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K & 10-Q",
+          "notes": "33 Falcon + 2 Starship; 9M 2026 = 113 (110 Falcon + 3 Starship)"
+        },
+        "starship_design_payload_tons": {
+          "value": 100,
+          "unit": "metric_tons",
+          "tag": "Reported",
+          "source": "SpaceX Starship page",
+          "notes": "Flights 14/15 flew ~44t each (26 Starlink V3 sats)"
+        },
+        "starbase_louisiana_target_year": {
+          "value": 2029,
+          "unit": "year",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K Ex. 99.1",
+          "notes": "Planned for thousands of Starship flights/yr"
+        },
+        "cursor_acquisition_equity_b": {
+          "value": 60,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 8-K Ex. 99.1",
+          "notes": "Closed Aug 14, 2026; contributed $608M revenue through Sept 30"
+        },
+        "tesla_megapack_purchases_9m_b": {
+          "value": 0.48,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "SpaceX Q3 2026 Form 10-Q Related Parties",
+          "notes": "$151M in Q3 2026"
+        }
+      }
+    },
+    "tesla": {
+      "name": "Tesla",
+      "ticker": "$TSLA",
+      "public_since": "2010-06",
+      "financials": {
+        "q3_2026_revenue_b": {
+          "value": 28.046,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Tesla Q3 2026 Update 8-K Ex. 99.1 (Oct 21, 2026)"
+        },
+        "ttm_revenue_b": {
+          "value": 103.57,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Tesla Q3 2026 Update (derived Q4'25–Q3'26)"
+        },
+        "q3_2026_gross_margin_pct": {
+          "value": 19.6,
+          "unit": "pct",
+          "tag": "SEC Filing",
+          "source": "Tesla Q3 2026 Update ($5.494B / $28.046B, derived)"
+        },
+        "q3_2026_operating_income_b": {
+          "value": 0.718,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Tesla Q3 2026 Update (2.6% margin)"
+        },
+        "q3_2026_capex_b": {
+          "value": 4.732,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Tesla Q3 2026 Update (TTM $15.407B)"
+        },
+        "q3_2026_fcf_b": {
+          "value": 1.531,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Tesla Q3 2026 Update (TTM $3.303B; Q3 OCF $6.263B)"
+        },
+        "cash_and_investments_b": {
+          "value": 45.447,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Tesla Q3 2026 Update (Sept 30, 2026)"
+        },
+        "total_debt_and_leases_b": {
+          "value": 9.523,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Tesla Q3 2026 Update ($1.387B current + $8.136B LT; $9.265B non-recourse)"
+        },
+        "spacex_equity_stake_cost_b": {
+          "value": 2.002,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Tesla Q3 2026 Update Cash Flow Statement (Q1 2026 purchase)"
+        },
+        "market_cap_t": {
+          "value": 1.49,
+          "unit": "USD_T",
+          "tag": "Reported",
+          "source": "StockAnalysis (close $376.03, Dec 17, 2026)"
+        }
+      },
+      "energy_and_silicon": {
+        "q3_2026_energy_revenue_b": {
+          "value": 2.881,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Tesla Q3 2026 Update",
+          "notes": "33.1% gross margin ($954M gross profit)"
+        },
+        "q3_2026_storage_deployed_gwh": {
+          "value": 13.7,
+          "unit": "GWh",
+          "tag": "SEC Filing",
+          "source": "Tesla Q3 2026 Update",
+          "notes": "TTM 50.2 GWh; Megafactory Texas 50 GWh capacity ramping"
+        },
+        "us_solar_target_gw_per_yr": {
+          "value": 100,
+          "unit": "GW_per_yr",
+          "tag": "Reported",
+          "source": "Tesla 2026 Shareholder Meeting (Dec 3, 2026)",
+          "notes": "Long-term US solar manufacturing target"
+        },
+        "austin_research_fab_capex_b": {
+          "value": 8,
+          "unit": "USD_B",
+          "tag": "Reported",
+          "source": "Office of the Texas Governor press release (Dec 18, 2026)",
+          "notes": "2M sq ft Giga Texas semiconductor research & fab learning facility; $40M TX Semiconductor Innovation Fund grant; 500 jobs"
+        },
+        "terafab_first_test_chip": {
+          "value": "2027-06",
+          "unit": "YYYY-MM",
+          "tag": "Reported",
+          "source": "Tesla Shareholder Meeting (Dec 3, 2026) & TX Gov release (Dec 18, 2026)"
+        },
+        "terafab_volume_target": {
+          "value": "2028Q4",
+          "unit": "quarter",
+          "tag": "Reported",
+          "source": "Tesla Shareholder Meeting (Dec 3, 2026)",
+          "notes": "Long-term goal 1M wafers/mo post-2032; AI5 volume hoped Q2 2027"
+        }
+      },
+      "compute_and_fleet": {
+        "si_training_mw_2026q3": {
+          "value": 265,
+          "unit": "MW",
+          "tag": "SEC Filing",
+          "source": "Tesla Q3 2026 Update",
+          "notes": "Cortex 1 >105 MW + Cortex 2 >120 MW + Other 40 MW"
+        },
+        "si_training_mw_2026q4_plan": {
+          "value": 400,
+          "unit": "MW",
+          "tag": "SEC Filing",
+          "source": "Tesla Q3 2026 Update",
+          "notes": "0.4 GW planned by YE 2026"
+        },
+        "active_fsd_subs_m": {
+          "value": 1.74,
+          "unit": "millions",
+          "tag": "SEC Filing",
+          "source": "Tesla Q3 2026 Update",
+          "notes": "Cumulative vehicle deliveries 10.2M"
+        },
+        "robotaxi_unsupervised_miles_m": {
+          "value": 10,
+          "unit": "millions",
+          "tag": "Reported",
+          "source": "Tesla Shareholder Meeting (Dec 3, 2026)",
+          "notes": "Crossed 10M unsupervised miles; Cybercab Austin launch Sept 3, 2026"
+        },
+        "optimus_fremont_line_capacity_m_yr": {
+          "value": 1,
+          "unit": "millions_per_yr",
+          "tag": "Reported",
+          "source": "Tesla Q3 2026 Update & Dec 3 Shareholder Meeting",
+          "notes": "Production began on Fremont high-volume lines"
+        }
+      }
+    },
+    "anthropic": {
+      "name": "Anthropic",
+      "ticker": "$ANT",
+      "public_since": "2026-11",
+      "financials": {
+        "q3_2026_revenue_b": {
+          "value": 17,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Anthropic 424(b)(4) Prospectus (Nov 18, 2026)",
+          "notes": "Q3 2025 was $1.4B"
+        },
+        "m9_2026_revenue_b": {
+          "value": 33.242,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Anthropic 424(b)(4) Prospectus",
+          "notes": "FY 2025 was $4.585B"
+        },
+        "oct_2026_runrate_b": {
+          "value": 81,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Anthropic 424(b)(4) Prospectus",
+          "notes": "As of Oct 31, 2026 (+$10B vs Sept 30)"
+        },
+        "us_revenue_share_pct": {
+          "value": 70.6,
+          "unit": "pct",
+          "tag": "SEC Filing",
+          "source": "Anthropic 424(b)(4) Prospectus Note 2 (derived)",
+          "notes": "US $23.470B / $33.242B; International 29.4%"
+        },
+        "m9_2026_gross_margin_pct": {
+          "value": 85.5,
+          "unit": "pct",
+          "tag": "SEC Filing",
+          "source": "Anthropic 424(b)(4) Prospectus (derived)",
+          "notes": "Cost of revenue $4.812B"
+        },
+        "q3_2026_adj_op_margin_pct": {
+          "value": 15,
+          "unit": "pct",
+          "tag": "SEC Filing",
+          "source": "Anthropic 424(b)(4) Prospectus",
+          "notes": "$2.5B non-GAAP adj op income; GAAP op loss $567M (-3%)"
+        },
+        "cash_and_st_investments_q3_b": {
+          "value": 131.845,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Anthropic 424(b)(4) Prospectus",
+          "notes": "$95.6B cash + $36.3B ST investments at Sept 30, 2026"
+        },
+        "pro_forma_cash_post_ipo_b": {
+          "value": 232.351,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Anthropic 424(b)(4) Prospectus",
+          "notes": "Modeled opening cash and short-term investments. Pro forma as adjusted for the November 2026 IPO and concurrent private placement, excluding the underwriters’ additional shares. The actual September 30 balance was $131.845B.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+        },
+        "revolving_credit_facility_b": {
+          "value": 15,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Anthropic 424(b)(4) Prospectus",
+          "notes": "Matures Sept 2031"
+        },
+        "broadcom_chip_financing_b": {
+          "value": 63,
+          "unit": "USD_B",
+          "tag": "Reported",
+          "source": "Reuters (Dec 16, 2026)",
+          "notes": "Oct 2026 syndicate (BofA, Blackstone, Citi, MS)"
+        },
+        "nvidia_chip_financing_in_talks_b": {
+          "value": 17,
+          "unit": "USD_B",
+          "tag": "Reported",
+          "source": "Reuters/Bloomberg (Dec 16, 2026)",
+          "notes": "In talks with Blackstone, Apollo, Goldman; not yet closed"
+        },
+        "market_cap_t": {
+          "value": 2.07,
+          "unit": "USD_T",
+          "tag": "Reported",
+          "source": "Market close Dec 18, 2026 ($155.07/sh); joining Nasdaq 100 Dec 21, 2026",
+          "notes": "Up from $1.88T ($137.50) on Dec 17"
+        },
+        "total_debt_q3_b": {
+          "value": 6.2,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Anthropic 424(b)(4), p. 62, indebtedness outstanding at September 30, 2026",
+          "notes": "Amazon convertible note principal. The $15B revolving credit facility is capacity, not a funded balance.",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+        }
+      },
+      "compute_and_policy": {
+        "energized_gw_2026q4": {
+          "value": 2.6,
+          "unit": "GW",
+          "tag": "Assumption / Slider",
+          "source": "Not publicly disclosed in prospectus; calibrated from ~$81B run-rate, ~$417B lease commitments & SpaceX/AWS/GCP hosting",
+          "notes": "Includes leased SpaceX.AI capacity (~1.0 GW) + AWS/GCP/other"
+        },
+        "total_new_lease_commitments_b": {
+          "value": 417,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Anthropic 424(b)(4) Prospectus",
+          "notes": "SpaceX $120.5B, Amazon $110B+, Google $121.3B+ (+$125-$150B TPU 2028-31), MSFT $47.2-$49.2B, Nscale $44.6B, Lambda $41.3B, AMD $20B+"
+        },
+        "pretraining_block_and_wait_policy": {
+          "value": "Next Opus blocks LLM pretraining research + 14-day internal wait test + 6-week pretraining run delay (first announced Nov 30, 2026)",
+          "unit": "policy",
+          "tag": "Reported",
+          "source": "Anthropic announcements (Nov 30 & Dec 18, 2026)",
+          "notes": "Wired into safety_cadence_delay_pct slider; slows frontier training cadence without changing starting GW."
+        },
+        "own_energized_gw_2026q4": {
+          "value": 1.6,
+          "unit": "GW",
+          "tag": "Assumption / Slider",
+          "source": "2026 Q4 energized compute estimate excluding SpaceX leases",
+          "notes": "The 2.6 GW total includes 1.0 GW leased from SpaceX. Only 1.6 GW enters Anthropic's physical capacity."
+        }
+      }
+    },
+    "google": {
+      "name": "Alphabet / Google",
+      "ticker": "$GOOGL",
+      "public_since": "2004-08",
+      "financials": {
+        "q3_2026_revenue_b": {
+          "value": 127.577,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Alphabet Q3 2026 8-K Ex. 99.1 (Oct 28, 2026)",
+          "notes": "+25% YoY; 9M $357.269B"
+        },
+        "q3_2026_cloud_revenue_b": {
+          "value": 30.709,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Alphabet Q3 2026 8-K Ex. 99.1",
+          "notes": "+103% YoY; Cloud op income $11.121B (36.2% margin)"
+        },
+        "cloud_backlog_b": {
+          "value": 561,
+          "unit": "USD_B",
+          "tag": "Reported",
+          "source": "Alphabet Q3 2026 Earnings Call (Oct 28, 2026)",
+          "notes": ">55% recognized within 24 months"
+        },
+        "q3_2026_operating_income_b": {
+          "value": 40.576,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Alphabet Q3 2026 8-K Ex. 99.1",
+          "notes": "31.8% margin"
+        },
+        "q3_2026_capex_b": {
+          "value": 51.355,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Alphabet Q3 2026 8-K Ex. 99.1",
+          "notes": "9M $131.953B; TTM $159.804B"
+        },
+        "fy2026_capex_guidance_mid_b": {
+          "value": 200,
+          "unit": "USD_B",
+          "tag": "Reported",
+          "source": "Alphabet Q3 2026 Earnings Call (CFO Anat Ashkenazi)",
+          "notes": "Guidance $195B-$205B; expected to rise significantly in 2027"
+        },
+        "cash_and_marketable_securities_b": {
+          "value": 265.098,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Alphabet Q3 2026 Balance Sheet",
+          "notes": "$56.334B cash + $208.764B marketable securities"
+        },
+        "long_term_debt_b": {
+          "value": 125.102,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Alphabet Q3 2026 Balance Sheet"
+        },
+        "q3_2026_fcf_b": {
+          "value": -9.065,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Alphabet Q3 2026 FCF Reconciliation",
+          "notes": "TTM FCF $19.747B"
+        },
+        "market_cap_t": {
+          "value": 3.44,
+          "unit": "USD_T",
+          "tag": "Reported",
+          "source": "StockAnalysis (close $279.92, Dec 17, 2026)"
+        },
+        "total_debt_q3_b": {
+          "value": 126.118,
+          "unit": "USD_B",
+          "tag": "SEC Filing",
+          "source": "Alphabet 2026 Q3 Form 10-Q, Note 6, debt, September 30, 2026",
+          "notes": "$125.102B long-term debt plus $1.016B current portion. No commercial paper outstanding.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
+        }
+      },
+      "compute_and_distribution": {
+        "energized_gw_2026q4": {
+          "value": 6.5,
+          "unit": "GW",
+          "tag": "Assumption / Slider",
+          "source": "Not publicly disclosed in GW; calibrated from $200B FY26 CapEx & TPU v8t/v8i fleet",
+          "notes": "Adjustable in Advanced Calibration"
+        },
+        "gemini_app_users_b": {
+          "value": 1,
+          "unit": "billions",
+          "tag": "SEC Filing",
+          "source": "Alphabet Q3 2026 8-K Ex. 99.1",
+          "notes": "32B tokens/min first-party model APIs"
+        },
+        "tpu_8t_training_gain_x": {
+          "value": 2.7,
+          "unit": "multiplier",
+          "tag": "Reported",
+          "source": "Alphabet Q3 2026 Earnings Call",
+          "notes": "TPU 8i delivers 80% better inference price-performance"
+        }
+      }
+    },
+    "openai": {
+      "name": "OpenAI",
+      "ticker": "Private",
+      "public_since": null,
+      "financials": {
+        "annualized_revenue_nov2026_b": {
+          "value": 50,
+          "unit": "USD_B",
+          "tag": "Reported",
+          "source": "WSJ / CNBC / TechCrunch (Dec 4, 2026)",
+          "notes": "Flat vs Sept; ~20% below internal Q4 target; 2027 target $105B per The Information"
+        },
+        "cash_balance_b": {
+          "value": 100,
+          "unit": "USD_B",
+          "tag": "Model estimate",
+          "source": "The Information, Dec 1, 2026, reported over $100B cash at September 30",
+          "notes": "Lower-bound cash proxy. The WSJ reported over $130B on the balance sheet, without a cash breakdown. Excludes November proceeds.",
+          "url": "https://www.theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts"
+        },
+        "cash_burn_2026_b": {
+          "value": 45,
+          "unit": "USD_B",
+          "tag": "Reported",
+          "source": "The Information / Reuters (Dec 1, 2026)",
+          "notes": "Projected $40B burn in 2027"
+        },
+        "cash_burn_2027_b": {
+          "value": 40,
+          "unit": "USD_B",
+          "tag": "Reported",
+          "source": "The Information / Reuters (Dec 1, 2026)"
+        },
+        "valuation_t": {
+          "value": 1.25,
+          "unit": "USD_T",
+          "tag": "Reported",
+          "source": "CNBC / Reuters / Fortune (Nov-Dec 2026)",
+          "notes": "Cut from $1.4T target; $11B closed of up to $20B round"
+        },
+        "gross_margin_pct": {
+          "value": 58,
+          "unit": "pct",
+          "tag": "Assumption / Slider",
+          "source": "Not publicly disclosed ('hasn't yet turned a profit')",
+          "notes": "Calibrated below Anthropic's 85.5% due to heavy free ChatGPT tier & Microsoft revenue share"
+        },
+        "funded_debt_q3_b": {
+          "value": 0,
+          "unit": "USD_B",
+          "tag": "Model estimate",
+          "source": "Reuters, Dec 16, 2026, on the unused $5.2B revolving facility",
+          "notes": "Assumes no funded debt. No complete Q3 debt schedule was available. The credit line itself is not debt outstanding.",
+          "url": "https://www.reuters.com/world/openai-faces-resistance-banks-bid-additional-credit-sources-say-2026-12-16/"
+        }
+      },
+      "compute_and_distribution": {
+        "stargate_secured_gw": {
+          "value": 10,
+          "unit": "GW",
+          "tag": "Reported",
+          "source": "Investing.com (Apr 29, 2026)",
+          "notes": "Secured/planned US capacity, NOT energized"
+        },
+        "energized_gw_2026q4": {
+          "value": 3.8,
+          "unit": "GW",
+          "tag": "Assumption / Slider",
+          "source": "Not publicly disclosed; calibrated from $50B ARR, 1.2B WAU, $45B burn & Stargate ramp",
+          "notes": "Adjustable in Advanced Calibration"
+        },
+        "compute_contract_obligations_b": {
+          "value": 750,
+          "unit": "USD_B",
+          "tag": "Reported",
+          "source": "Yahoo Finance / Pivot (Dec 15-17, 2026)",
+          "notes": "Incl. reported $300B Oracle, $250B MSFT Azure, up to 6 GW AMD"
+        },
+        "weekly_chatgpt_users_b": {
+          "value": 1.2,
+          "unit": "billions",
+          "tag": "Reported",
+          "source": "OpenAI spokesperson via CNBC (Dec 4, 2026)"
+        },
+        "safety_restructuring_and_oversight": {
+          "value": "Reversed July safety shake-up back under Mark Chen; Codex oversight study of 94 researchers scored 51% vs 33% random",
+          "unit": "policy",
+          "tag": "Reported",
+          "source": "Reported Dec 2026 (WSJ / OpenAI study)",
+          "notes": "Contextualizes industry-wide safety/oversight drag captured by safety_cadence_delay_pct slider."
+        }
+      }
+    }
+  },
+  "ark_benchmark_anchors": {
+    "note": "Comparison targets ONLY from Brett Winton's Dec 15, 2026 thread (81 scenarios, SpaceX standalone, no Tesla, no recursive takeoff). Never used as model inputs.",
+    "total_scenarios": 81,
+    "spacex_capability_lead_wins": 80,
+    "typical_flip_years": [
+      2033,
+      2034
+    ],
+    "knowledge_work_ceiling_2036_t": 60.3,
+    "spacex_compute_share_pct": {
+      "2028": 24,
+      "2031": 38,
+      "2034": 72,
+      "2036": 86
+    },
+    "spacex_q4_2036_gw": 4959,
+    "spacex_terrestrial_2031_gw": 23.1,
+    "spacex_leased_share_pct": {
+      "2028": 19,
+      "2030": 35,
+      "2031": 25,
+      "2036": 4
+    },
+    "spacex_2028_rev_b": 579,
+    "rev_2036_t": {
+      "spacex": 45.7,
+      "openai": 16,
+      "anthropic": 6.1,
+      "google": 4.1,
+      "total_four_firm": 68.8
+    }
+  },
+  "default_parameters": [
+    {
+      "id": "orbital_delay_years",
+      "group": "compute_power_physics",
+      "tier": "basic",
+      "label": "SpaceX Orbital Compute Delay",
+      "unit": "years",
+      "min": 0,
+      "default": 0,
+      "max": 4,
+      "step": 0.5,
+      "tag": "Assumption / Slider",
+      "description": "Years of delay beyond SpaceX CFO's 2028 ramp / 2029 meaningful-GW guidance."
+    },
+    {
+      "id": "earth_grid_growth_cap",
+      "group": "compute_power_physics",
+      "tier": "basic",
+      "label": "Earth Grid Power Growth Limit",
+      "unit": "%/yr",
+      "min": 15,
+      "default": 38,
+      "max": 75,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "Maximum annual growth rate of energized terrestrial data-center power before hitting grid-queue limits."
+    },
+    {
+      "id": "earth_political_backlash",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Earth Electricity & Water Political Backlash",
+      "unit": "% drag",
+      "min": 0,
+      "default": 20,
+      "max": 65,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Permitting, local grid-rate, and water-usage political friction that slows terrestrial GW additions."
+    },
+    {
+      "id": "starship_launches_2028",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Starship Compute Flights at Start of Ramp",
+      "unit": "flights/yr",
+      "min": 50,
+      "default": 100,
+      "max": 500,
+      "step": 10,
+      "tag": "Assumption / Slider",
+      "description": "The default annualized rate of 100 compute flights means 25 flights in the opening quarter. SpaceX described about two flights a week across all missions by late 2027. Compute allocation and growth are assumptions."
+    },
+    {
+      "id": "starship_cadence_cagr",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Starship Launch Cadence Growth",
+      "unit": "%/yr",
+      "min": 20,
+      "default": 65,
+      "max": 130,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Annual growth in compute flights until the assumed launch ceiling is reached."
+    },
+    {
+      "id": "faa_launch_spectrum_cap",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Starship annual launch ceiling",
+      "unit": "flights/yr",
+      "min": 500,
+      "default": 3000,
+      "max": 10000,
+      "step": 100,
+      "tag": "Assumption / Slider",
+      "description": "The default is 3,000 flights per year. SpaceX’s S-1 ambition of 100 GW per year implies 10,000 flights at 10 MW each. The model assumes launch capacity in Texas, Florida and at ten proposed Louisiana pads."
+    },
+    {
+      "id": "orbital_mw_per_flight",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Net Orbital Compute Power per Starship Flight",
+      "unit": "MW/flight",
+      "min": 4,
+      "default": 6,
+      "max": 20,
+      "step": 0.5,
+      "tag": "Assumption / Slider",
+      "description": "SpaceX’s S-1 >100 kW/t planning spec (implies ~10 MW per 100 t Starship V3 flight) sets the reference. The model uses 6 MW. A future 200-ton vehicle could deliver about 20 MW per flight."
+    },
+    {
+      "id": "orbital_cost_per_watt_usd",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Orbital cost per watt · Balance sheet",
+      "unit": "$/W",
+      "min": 15,
+      "default": 42,
+      "max": 100,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "All-in orbital launch, satellite and thermal CapEx. The $42/W default models early deployment. Try $32/W for scaled reuse or $15/W for the low case. Rivals receive the same price."
+    },
+    {
+      "id": "earth_ceiling_2035_gw",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Global Earth ceiling in 2035",
+      "unit": "GW",
+      "min": 55,
+      "default": 85,
+      "max": 130,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "Google, OpenAI, Anthropic and SpaceX share 55, 85 or 130 GW of terrestrial power worldwide. The 85 GW default combines an estimated 55 GW in the U.S. with 30 GW of international buildout."
+    },
+    {
+      "id": "earth_allocation_rule",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Earth Allocation Rule",
+      "unit": "rule",
+      "min": 0,
+      "default": 1,
+      "max": 1,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "The default uses each lab’s spending-limited 2027 plan as its minimum request from 2028. Existing base share uses installed capacity. Both respect cash, silicon and the shared grid."
+    },
+    {
+      "id": "orbital_latency_inference_penalty",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Orbital Latency Penalty on Live Inference",
+      "unit": "% penalty",
+      "min": 0,
+      "default": 25,
+      "max": 75,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Effectiveness penalty when orbital GW serves latency-sensitive interactive inference (0% penalty for training/batch)."
+    },
+    {
+      "id": "orbital_obsolescence_refresh_drag",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Orbital Chip Obsolescence & Launch Refresh Drag",
+      "unit": "%/yr",
+      "min": 5,
+      "default": 18,
+      "max": 45,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "Annual effective capacity decay/cost drag from inability to swap orbital chips without relaunching."
+    },
+    {
+      "id": "tsmc_hbm_foundry_cap_gw",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Global TSMC / HBM Foundry Supply Cap",
+      "unit": "GW/yr",
+      "min": 15,
+      "default": 22,
+      "max": 300,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Shared GPU-equivalent supply starts at 22 GW/year and grows 12% annually. Replacement chips have priority over expansion."
+    },
+    {
+      "id": "tesla_terafab_relief_gw_2030",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Tesla Terafab Silicon Relief (Merged, 2030+)",
+      "unit": "GW/yr",
+      "min": 0,
+      "default": 5,
+      "max": 25,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "Terafab helps only when chip orders would exceed shared supply. Without it, the merged preset faces shortages starting in 2034. Tighten the cap below 22 GW/yr to see a larger effect."
+    },
+    {
+      "id": "tesla_megapack_grid_bypass_gw",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Megapack Grid Share Advantage",
+      "unit": "GW/yr",
+      "min": 0,
+      "default": 2,
+      "max": 10,
+      "step": 0.5,
+      "tag": "Assumption / Slider",
+      "description": "From 2028, merged SpaceX can request more of the fixed pool. Integration drag limits the advantage. Total grid capacity stays the same."
+    },
+    {
+      "id": "hardware_perf_per_watt_cagr",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Annual AI Chip Perf-per-Watt Gain",
+      "unit": "%/yr",
+      "min": 15,
+      "default": 35,
+      "max": 65,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Annual FLOP/W improvement from new GPU/TPU/AI5 generations."
+    },
+    {
+      "id": "google_2026_gw",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Calibration: Google Energized AI Compute (YE 2026)",
+      "unit": "GW",
+      "min": 2,
+      "default": 6.5,
+      "max": 14,
+      "step": 0.5,
+      "tag": "Assumption / Slider",
+      "description": "Starting energized AI compute for Google at 2026Q4 (not disclosed in GW; calibrated to $200B FY26 CapEx)."
+    },
+    {
+      "id": "openai_2026_gw",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Calibration: OpenAI Energized AI Compute (YE 2026)",
+      "unit": "GW",
+      "min": 1.5,
+      "default": 3.8,
+      "max": 10,
+      "step": 0.2,
+      "tag": "Assumption / Slider",
+      "description": "Starting energized AI compute for OpenAI at 2026Q4 (10+ GW Stargate is secured, not energized)."
+    },
+    {
+      "id": "anthropic_2026_gw",
+      "group": "compute_power_physics",
+      "tier": "advanced",
+      "label": "Anthropic compute excluding SpaceX leases (YE 2026)",
+      "unit": "GW",
+      "min": 1,
+      "default": 1.6,
+      "max": 7,
+      "step": 0.2,
+      "tag": "Assumption / Slider",
+      "description": "Anthropic starts with 1.6 GW outside SpaceX. Its 1.0 GW contract brings available compute to 2.6 GW before any new construction or spot leases."
+    },
+    {
+      "id": "recursive_self_improvement",
+      "group": "ai_scaling_knowhow",
+      "tier": "basic",
+      "label": "Recursive AI Self-Improvement",
+      "unit": "%",
+      "min": 0,
+      "default": 0,
+      "max": 100,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Feedback strength from frontier AI accelerating its own algorithmic & chip R&D (0% = ARK baseline)."
+    },
+    {
+      "id": "training_compute_elasticity",
+      "group": "ai_scaling_knowhow",
+      "tier": "advanced",
+      "label": "Training Compute-to-Capability Elasticity (α)",
+      "unit": "exponent",
+      "min": 0.15,
+      "default": 0.32,
+      "max": 0.55,
+      "step": 0.01,
+      "tag": "Assumption / Slider",
+      "description": "Scaling-law exponent mapping effective training FLOPs to frontier capability score."
+    },
+    {
+      "id": "agent_reasoning_compute_share",
+      "group": "ai_scaling_knowhow",
+      "tier": "advanced",
+      "label": "24/7 Test-Time Agent Reasoning Share",
+      "unit": "%",
+      "min": 15,
+      "default": 45,
+      "max": 80,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Share of total AI compute demand driven by continuous autonomous agent reasoning vs. one-shot prompts."
+    },
+    {
+      "id": "algorithmic_efficiency_cagr",
+      "group": "ai_scaling_knowhow",
+      "tier": "advanced",
+      "label": "Annual Algorithmic Efficiency Gain",
+      "unit": "x/yr",
+      "min": 1.5,
+      "default": 3,
+      "max": 6,
+      "step": 0.25,
+      "tag": "Assumption / Slider",
+      "description": "Annual multiplier in effective training & inference efficiency from software breakthroughs."
+    },
+    {
+      "id": "knowhow_diffusion_speed",
+      "group": "ai_scaling_knowhow",
+      "tier": "advanced",
+      "label": "Know-How Diffusion Speed to Rivals",
+      "unit": "%/qtr",
+      "min": 2,
+      "default": 12,
+      "max": 35,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "Quarterly rate at which the frontier leader's algorithmic & architecture innovations diffuse to lagging labs."
+    },
+    {
+      "id": "research_edge_persistence",
+      "group": "ai_scaling_knowhow",
+      "tier": "advanced",
+      "label": "Research edge persistence",
+      "unit": "%",
+      "min": 0,
+      "default": 40,
+      "max": 100,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Fraction of each lab’s opening research efficiency advantage or disadvantage that persists. The remainder fades toward parity."
+    },
+    {
+      "id": "inference_cost_drop_rate",
+      "group": "ai_scaling_knowhow",
+      "tier": "advanced",
+      "label": "Inference Cost Drop per Year",
+      "unit": "%/yr",
+      "min": 25,
+      "default": 55,
+      "max": 80,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Annual unit-cost decline per million tokens at fixed capability."
+    },
+    {
+      "id": "physical_data_moat_weight",
+      "group": "ai_scaling_knowhow",
+      "tier": "advanced",
+      "label": "Real-World Physical Data Moat (FSD + Optimus)",
+      "unit": "% boost",
+      "min": 0,
+      "default": 25,
+      "max": 60,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Capability & robotics-TAM capture boost in Merged mode from Tesla's 10M+ vehicle fleet & Optimus video/telemetry."
+    },
+    {
+      "id": "safety_cadence_delay_pct",
+      "group": "ai_scaling_knowhow",
+      "tier": "advanced",
+      "label": "Frontier Safety & Oversight Cadence Drag",
+      "unit": "% drag",
+      "min": 0,
+      "default": 8,
+      "max": 35,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "Quarterly algorithmic-progress drag from safety waiting periods, pretraining research blocks, and oversight reviews (anchored to Anthropic's Nov 30 6-week delay / Dec 18 14-day wait & OpenAI's Dec safety restructuring)."
+    },
+    {
+      "id": "enterprise_wtp_share",
+      "group": "market_demand_pricing",
+      "tier": "basic",
+      "label": "Enterprise Willingness to Pay",
+      "unit": "% of value",
+      "min": 5,
+      "default": 22,
+      "max": 45,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "Share of AI-generated knowledge-work productivity gains captured by AI labs as revenue."
+    },
+    {
+      "id": "global_knowledge_wage_pool_t",
+      "group": "market_demand_pricing",
+      "tier": "advanced",
+      "label": "Global Knowledge-Work Wage Ceiling (2036)",
+      "unit": "$T",
+      "min": 35,
+      "default": 60,
+      "max": 95,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Addressable global knowledge-work labor pool ceiling by 2036 (ARK central case: $60.3T)."
+    },
+    {
+      "id": "jevons_price_elasticity",
+      "group": "market_demand_pricing",
+      "tier": "advanced",
+      "label": "Jevons Paradox Price Elasticity (ε)",
+      "unit": "elasticity",
+      "min": 0.5,
+      "default": 1.25,
+      "max": 2.2,
+      "step": 0.05,
+      "tag": "Assumption / Slider",
+      "description": "Spending response to lower inference prices. Expansion is capped at 1.35× and effective enterprise spend at 45% of the wage pool."
+    },
+    {
+      "id": "opensource_chinese_margin_crush",
+      "group": "market_demand_pricing",
+      "tier": "advanced",
+      "label": "Open-Source & Chinese Model Margin Crush",
+      "unit": "% crush",
+      "min": 0,
+      "default": 30,
+      "max": 75,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Compresses AI gross margins by 20% of the chosen rate. Other business lines and lease payments are unaffected."
+    },
+    {
+      "id": "barbell_frontier_premium_share",
+      "group": "market_demand_pricing",
+      "tier": "advanced",
+      "label": "Barbell Routing: Frontier #1 Revenue Share",
+      "unit": "%",
+      "min": 15,
+      "default": 45,
+      "max": 80,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Share of enterprise AI spend routed to the #1 frontier model (20% high-value tasks); remainder routes to cheapest/fastest model."
+    },
+    {
+      "id": "consumer_ai_take_rate",
+      "group": "market_demand_pricing",
+      "tier": "advanced",
+      "label": "Consumer AI ARPU & Take-Rate Growth",
+      "unit": "%/yr",
+      "min": 5,
+      "default": 18,
+      "max": 40,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "Annual growth in consumer AI subscription, commerce, and ad monetization across ChatGPT, Gemini, Grok/X, Claude."
+    },
+    {
+      "id": "robotics_cloud_compute_t_2036",
+      "group": "market_demand_pricing",
+      "tier": "advanced",
+      "label": "Robotics & Autonomy Cloud Compute TAM (2036)",
+      "unit": "$T",
+      "min": 0.5,
+      "default": 4,
+      "max": 15,
+      "step": 0.5,
+      "tag": "Assumption / Slider",
+      "description": "Annual cloud training & inference spend for humanoids, robotaxis, and industrial fleets by 2036."
+    },
+    {
+      "id": "sovereign_ai_share_ceiling",
+      "group": "market_demand_pricing",
+      "tier": "advanced",
+      "label": "Sovereign AI & Data-Residency Share Ceiling",
+      "unit": "% max",
+      "min": 40,
+      "default": 75,
+      "max": 95,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Hard cap on the global revenue share any single US lab can reach due to EU/China/sovereign mandates."
+    },
+    {
+      "id": "us_global_adoption_lag_qtrs",
+      "group": "market_demand_pricing",
+      "tier": "advanced",
+      "label": "International vs. US Enterprise Adoption Lag",
+      "unit": "quarters",
+      "min": 0,
+      "default": 4,
+      "max": 12,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "Quarters by which non-US enterprise AI adoption trails the US S-curve."
+    },
+    {
+      "id": "anthropic_exit_pct",
+      "group": "competition_contracts",
+      "tier": "basic",
+      "label": "Anthropic 90-Day SpaceX Lease Exit Share",
+      "unit": "% canceled",
+      "min": 0,
+      "default": 50,
+      "max": 100,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Share of the remaining 1 GW contract canceled at the selected quarter. Spot leases are billed separately."
+    },
+    {
+      "id": "anthropic_exit_quarter",
+      "group": "competition_contracts",
+      "tier": "advanced",
+      "label": "Anthropic Exit Start Quarter",
+      "unit": "qtr index (2=2027Q2)",
+      "min": 2,
+      "default": 4,
+      "max": 16,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "Quarter index (1=2027Q1 .. 16=2030Q4) when Anthropic exercises its 90-day cancellation notice and shifts to self-build/AWS/GCP."
+    },
+    {
+      "id": "quarterly_customer_churn",
+      "group": "competition_contracts",
+      "tier": "advanced",
+      "label": "Quarterly Customer Switching Velocity",
+      "unit": "%/qtr",
+      "min": 2,
+      "default": 12,
+      "max": 35,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "Maximum quarterly fraction of unshielded AI revenue that migrates toward the capability/price leader."
+    },
+    {
+      "id": "captive_distribution_moat",
+      "group": "competition_contracts",
+      "tier": "advanced",
+      "label": "Captive Distribution Moat Strength",
+      "unit": "% shield",
+      "min": 0,
+      "default": 35,
+      "max": 75,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Churn protection from bundled ecosystems (Google Android/Workspace, OpenAI MSFT/1.2B WAU, Anthropic coding, SpaceX+Tesla Starlink/X/Fleet)."
+    },
+    {
+      "id": "rival_orbital_coalition_year",
+      "group": "competition_contracts",
+      "tier": "advanced",
+      "label": "Rival Orbital / Coalition Entry Year",
+      "unit": "year (2037=none)",
+      "min": 2029,
+      "default": 2032,
+      "max": 2037,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "Year Blue Origin/Amazon/Google orbital compute coalition begins deploying non-SpaceX orbital GW."
+    },
+    {
+      "id": "spacex_lease_margin_threshold",
+      "group": "competition_contracts",
+      "tier": "advanced",
+      "label": "SpaceX Compute-Leasing Margin Hurdle",
+      "unit": "% margin",
+      "min": 20,
+      "default": 45,
+      "max": 75,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Gross-margin hurdle above which SpaceX leases excess compute to rivals instead of absorbing 100% internally."
+    },
+    {
+      "id": "chip_depreciation_years",
+      "group": "finance_burn_merger",
+      "tier": "advanced",
+      "label": "AI Chip Economic Lifespan",
+      "unit": "years",
+      "min": 2.5,
+      "default": 4,
+      "max": 6,
+      "step": 0.5,
+      "tag": "Assumption / Slider",
+      "description": "Straight-line tax life and accelerator replacement cycle. Unfunded or undelivered replacements retire the corresponding capacity."
+    },
+    {
+      "id": "net_debt_ebitda_limit",
+      "group": "finance_burn_merger",
+      "tier": "advanced",
+      "label": "Net debt / EBITDA · Model convention",
+      "unit": "x",
+      "min": 2,
+      "default": 3,
+      "max": 5,
+      "step": 0.25,
+      "tag": "Assumption / Slider",
+      "description": "The 3× borrowing limit is a model convention for new borrowing against trailing EBITDA. If EBITDA falls, existing debt can exceed this ratio without a new draw."
+    },
+    {
+      "id": "equity_pct",
+      "group": "finance_burn_merger",
+      "tier": "advanced",
+      "label": "Equity issuance limit",
+      "unit": "%/yr",
+      "min": 0,
+      "default": 2.5,
+      "max": 5,
+      "step": 0.25,
+      "tag": "Assumption / Slider",
+      "description": "Annual allowance as a percentage of 2026 market value. Equity is issued only as needed to preserve the cash buffer, before debt."
+    },
+    {
+      "id": "capital_market_freeze_quarter",
+      "group": "finance_burn_merger",
+      "tier": "advanced",
+      "label": "Capital-Market Freeze Shock Quarter",
+      "unit": "qtr (0=none)",
+      "min": 0,
+      "default": 0,
+      "max": 24,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "Start quarter of a four-quarter credit freeze. Zero disables the freeze in a single run."
+    },
+    {
+      "id": "capital_market_freeze_severity",
+      "group": "finance_burn_merger",
+      "tier": "advanced",
+      "label": "Capital-Market Freeze Financing Haircut",
+      "unit": "% cut",
+      "min": 0,
+      "default": 60,
+      "max": 95,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Reduction in the quarterly credit line during a capital-market freeze. The equity allowance remains separate."
+    },
+    {
+      "id": "merger_close_quarter",
+      "group": "finance_burn_merger",
+      "tier": "advanced",
+      "label": "SpaceX + Tesla Merger Close Quarter",
+      "unit": "qtr (2=2027Q2)",
+      "min": 2,
+      "default": 4,
+      "max": 12,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "Quarter when SpaceX + Tesla combination closes in Merged mode (includes antitrust review delay)."
+    },
+    {
+      "id": "merger_execution_drag_pct",
+      "group": "finance_burn_merger",
+      "tier": "advanced",
+      "label": "Merger Governance & Integration Drag (18 Mo)",
+      "unit": "% drag",
+      "min": 0,
+      "default": 15,
+      "max": 40,
+      "step": 5,
+      "tag": "Assumption / Slider",
+      "description": "Temporary efficiency & CapEx-deployment drag across the 6 quarters following merger close."
+    },
+    {
+      "id": "lab_wacc_base",
+      "group": "finance_burn_merger",
+      "tier": "advanced",
+      "label": "Base Cost of Capital (WACC)",
+      "unit": "%/yr",
+      "min": 6,
+      "default": 10,
+      "max": 18,
+      "step": 0.5,
+      "tag": "Assumption / Slider",
+      "description": "Base annual discount rate for NPV/enterprise valuation comparisons (adjusted for each lab's balance-sheet leverage)."
+    },
+    {
+      "id": "apollo_lease_treatment",
+      "group": "finance_burn_merger",
+      "tier": "basic",
+      "label": "Apollo $51.3B Lease Treatment",
+      "unit": "plan",
+      "min": 0,
+      "default": 0,
+      "max": 1,
+      "step": 1,
+      "tag": "Assumption / Slider",
+      "description": "On top allows $201.3B of equipment in 2027. Inside limits total equipment to $150B. Both cases pay identical lease interest and principal."
+    }
+  ],
+  "presets": [
+    {
+      "id": "neutral_baseline",
+      "name": "1. 2026 Neutral Baseline",
+      "entity_mode": "standalone",
+      "description": "Balanced central assumptions anchored to Q3/Q4 2026 SEC filings and CFO guidance.",
+      "overrides": {}
+    },
+    {
+      "id": "ark_benchmark",
+      "name": "2. ARK Benchmark (No Recursive Takeoff, Standalone)",
+      "entity_mode": "standalone",
+      "description": "Aligned with ARK's Dec 15, 2026 framing: standalone SpaceX, 0% recursive takeoff, strong orbital scale, tight Earth grid.",
+      "overrides": {
+        "recursive_self_improvement": 0,
+        "earth_grid_growth_cap": 32,
+        "earth_political_backlash": 25,
+        "starship_launches_2028": 160,
+        "starship_cadence_cagr": 85,
+        "faa_launch_spectrum_cap": 6000,
+        "orbital_mw_per_flight": 6,
+        "orbital_obsolescence_refresh_drag": 12,
+        "rival_orbital_coalition_year": 2037,
+        "enterprise_wtp_share": 26,
+        "global_knowledge_wage_pool_t": 60,
+        "sovereign_ai_share_ceiling": 85,
+        "anthropic_exit_pct": 25,
+        "orbital_cost_per_watt_usd": 32
+      }
+    },
+    {
+      "id": "honest_bear_spacex",
+      "name": "3. Try to Break SpaceX (Honest Bear)",
+      "entity_mode": "standalone",
+      "description": "A 2.5-year delay, 500 flights per year at most, 4 MW per flight, high refresh drag, full Anthropic exit in 2027 Q2, rapid Earth grid growth and early rival orbital entry.",
+      "overrides": {
+        "orbital_delay_years": 2.5,
+        "earth_grid_growth_cap": 58,
+        "earth_political_backlash": 5,
+        "starship_launches_2028": 50,
+        "starship_cadence_cagr": 35,
+        "faa_launch_spectrum_cap": 500,
+        "orbital_mw_per_flight": 4,
+        "orbital_latency_inference_penalty": 55,
+        "orbital_obsolescence_refresh_drag": 35,
+        "anthropic_exit_pct": 100,
+        "anthropic_exit_quarter": 2,
+        "rival_orbital_coalition_year": 2030,
+        "knowhow_diffusion_speed": 22,
+        "captive_distribution_moat": 55,
+        "opensource_chinese_margin_crush": 50
+      }
+    },
+    {
+      "id": "anthropic_walks_early",
+      "name": "4. Anthropic exits (2027 90-day exit)",
+      "entity_mode": "standalone",
+      "description": "Anthropic cancels its entire contract in 2027 Q2. Spot leasing and customer churn stay at the neutral settings to isolate the exit.",
+      "overrides": {
+        "anthropic_exit_pct": 100,
+        "anthropic_exit_quarter": 2
+      }
+    },
+    {
+      "id": "orbital_delayed_faa_cap",
+      "name": "5. Orbital Delayed 2 Yrs + FAA Cap",
+      "entity_mode": "standalone",
+      "description": "Orbital compute slips two years to 2030 with a ceiling of 500 compute flights per year.",
+      "overrides": {
+        "orbital_delay_years": 2,
+        "faa_launch_spectrum_cap": 500,
+        "orbital_obsolescence_refresh_drag": 25,
+        "rival_orbital_coalition_year": 2031
+      }
+    },
+    {
+      "id": "spacex_tesla_merged",
+      "name": "6. SpaceX + Tesla Merged (Full Stack + Honest Merger Drag)",
+      "entity_mode": "merged",
+      "description": "SpaceX and Tesla combine in 2027 Q4 with six quarters of 15% integration drag. The Megapack grid share and physical data assumptions drive the modeled advantage.",
+      "overrides": {
+        "merger_close_quarter": 4,
+        "merger_execution_drag_pct": 15,
+        "tesla_megapack_grid_bypass_gw": 2,
+        "tesla_terafab_relief_gw_2030": 5,
+        "physical_data_moat_weight": 30
+      }
+    }
+  ],
+  "calibration": {
+    "source": "Engine v2.3.2. The September 30, 2026 balance sheets include one cash adjustment. Anthropic opens at the prospectus pro forma as adjusted balance after its November IPO and concurrent placement. Operating volumes use year-end estimates. Dollars in billions, rates with pct suffix in percent.",
+    "opening_tam_b": 65,
+    "opening_consumer_b": 25,
+    "opening_share_basis": "Estimated customer revenue mix excluding leases. Shifting 0.1 percentage point from OpenAI to Anthropic aligns Q1 revenues with the assumed ranges after switching on opening equipment.",
+    "opening_ai_share": {
+      "spacex": 0.06,
+      "google": 0.366,
+      "openai": 0.228,
+      "anthropic": 0.346
+    },
+    "annual_adoption_log_odds_growth": 0.5,
+    "jevons_cap": 1.35,
+    "standard_interest_pct": 6.5,
+    "corporate_tax_pct": 21,
+    "apollo_term_quarters": 20,
+    "lease_start_b_per_gw_quarter": 5.5,
+    "contract_gw": 1,
+    "ai_gross_margin_pct": {
+      "spacex": 60,
+      "google": 62,
+      "openai": 58,
+      "anthropic": 52
+    },
+    "non_ai_revenue_b": {
+      "spacex": 7,
+      "google": 95,
+      "tesla": 28
+    },
+    "non_ai_operating_margin_pct": {
+      "spacex": 34,
+      "google": 31.8,
+      "tesla": 2.6
+    },
+    "build_visibility_gw_2027": {
+      "spacex": 10,
+      "google": 4,
+      "openai": 2.5,
+      "anthropic": 2
+    },
+    "capex_plan_b_2027": {
+      "spacex": 150,
+      "google": 200,
+      "openai": 40,
+      "anthropic": 108
+    },
+    "capex_plan_basis": "SpaceX can count Apollo equipment on top of the $150B plan (default, $201.3B total or 6.10 GW at $33/W) or inside it ($98.7B cash plus $51.3B equipment, 4.55 GW total). Neither fully funds 10 GW at $330B. Both recognize the same lease once. Google uses FY26 guidance. OpenAI uses 2027 burn as a spending proxy. Anthropic uses 2 GW at $54/W.",
+    "grid_axes": {
+      "orbital_delay_years": [
+        0,
+        1.5,
+        3
+      ],
+      "google_2026_gw": [
+        5,
+        6.5,
+        8
+      ],
+      "earth_ceiling_2035_gw": [
+        55,
+        85,
+        130
+      ],
+      "research_edge_persistence": [
+        0,
+        50,
+        100
+      ]
+    },
+    "max_wage_capture_pct": 45,
+    "margin_basis": "Q3 2026. SpaceX ex-SI operating income ($2.791B minus $0.431B) divided by $7.015B non-AI revenue is 33.64%, rounded to 34%. Google and Tesla consolidated operating margins proxy their non-AI segments.",
+    "lease_annual_drift_pct": 3,
+    "apollo_delivery_quarters": 8,
+    "credit_base_b": {
+      "spacex": 28,
+      "google": 50,
+      "openai": 12,
+      "anthropic": 24
+    },
+    "credit_revenue_exponent": 0.3,
+    "credit_basis": "Model convention. Credit lines scale with like-for-like sales raised to 0.30, then take the market freeze haircut. New debt is capped by the selected multiple of annualized trailing four-quarter EBITDA less opening net debt, including Apollo. Equity is issued first. The reserve equals prior cash operating expenses, interest and lease expense. Q1 uses the current quarter as a proxy.",
+    "refresh_basis": "Accelerator replacements cost 50% of a new Earth site per watt. Refreshes have first claim on cash and chips. Capacity that cannot be refreshed retires. Depreciation starts the quarter after delivery. Opening tax basis and tax losses are assumed zero.",
+    "refresh_cost_fraction": 0.5,
+    "foundry_growth_pct": 12,
+    "foundry_basis": {
+      "source": "Hana Securities 2027 Semiconductor Outlook, pp. 10–11",
+      "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/11/22/2027_Semi.pdf#page=10",
+      "notes": "Projected NVIDIA and AMD shipments support 21 + 3 GW of facility load. At 90% compute load this represents 21.6 GW, rounded to 22 GW. A GPU-equivalent proxy, not a measured all-chip limit. The 12% annual growth rate is a scenario assumption."
+    },
+    "earth_basis": {
+      "source": "BloombergNEF U.S. data center outlook, July 21, 2026 · TechCrunch coverage",
+      "url": "https://techcrunch.com/2026/07/21/data-centers-expected-to-use-4x-more-electricity-by-2035/",
+      "notes": "The global 2035 ceiling for Google, OpenAI, Anthropic and SpaceX is 55, 85 or 130 GW. July 21 coverage of BloombergNEF’s 194 GW U.S. forecast puts AI at nearly half of data center capacity. We model roughly 48–55 GW of U.S. AI power for these labs, assuming a 50–55% share and leaving 45–50% for Microsoft, Amazon/AWS, Meta, Oracle and others. The 85 GW baseline combines about 55 GW in the U.S. with an assumed 30 GW of international buildout across the Middle East, Europe, Canada and Asia.",
+      "previous_url": "https://about.bnef.com/insights/clean-energy/ai-and-the-power-grid-where-the-rubber-meets-the-road/"
+    },
+    "connection_basis": {
+      "source": "Bloomberg News, July 21, 2026",
+      "url": "https://news.bloombergtax.com/financial-accounting/data-centers-on-track-to-suck-up-a-fifth-of-us-power-use-by-2035",
+      "notes": "The roughly 11 GW 2027 guided-build comparison exceeds the reported 7.1 GW US annual grid connection record. These benchmarks differ from simulated additions, which depend on funding and actual deliveries. The shared ceiling starts in 2028."
+    },
+    "equity_basis": {
+      "source": "Alphabet equity program, June 2, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526257724/d83560dex992.htm",
+      "notes": "$84.75B announced, including a possible $40B at-the-market program. Net June proceeds were $49.6B. The announced size divided by $3.44T is about 2.46%, rounded to a 2.5% annual allowance. SpaceX net IPO proceeds of $85.675B and Anthropic gross primary and private placement proceeds around $105.38B imply about 4.1% and 5.1% of $2.07T. These are approximate comparisons on different proceeds bases. OpenAI uses its $1.25T private valuation.",
+      "proceeds_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm",
+      "anthropic_url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    },
+    "allocation_basis": "Earth annual cost is cost per watt times WACC plus the annualized chip replacement fraction, plus $0.70/W-year for power and cooling at roughly $0.08/kWh all in. This ranking cost is already represented in operating margins. Orbital cost uses WACC and refresh drag divided by usefulness with no purchased grid power. Lower cost goes first. Ties favor Earth. The default guided rate uses the spending-limited quarterly 2027 plan before financing. Megapack raises eligible demand within the shared pool.",
+    "earth_power_opex_usd_per_watt_year": 0.7,
+    "orbital_payload_basis": {
+      "source": "SpaceX Form S-1, May 20, 2026 · Starship payload and orbital AI",
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
+      "notes": "SpaceX’s S-1 >100 kW/t planning spec (implies ~10 MW per 100 t Starship V3 flight) is a target. The model allows for deployment losses with a 6 MW default. A future 200-ton vehicle implies roughly 20 MW at the reference density."
+    },
+    "cadence_basis": {
+      "source": "SpaceX Q3 earnings call, October 20, 2026 · page 2",
+      "url": "https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Third-Quarter-2026-Webcast-Transcript.pdf#page=2",
+      "notes": "Management targeted roughly twice-weekly Starship launches by late 2027, or about 104 annualized across all missions. The neutral 2028 model starts at 100 dedicated compute flights per year, or 25 in the first quarter, and scales toward gigawatt deployment in 2029. ARK benchmark starts at 160. Both are modeled rates."
+    },
+    "pad_basis": {
+      "source": "Louisiana Radio Network, December 17, 2026 · Kaplan town hall",
+      "url": "https://louisianaradionetwork.com/2026/12/17/49324/",
+      "notes": "The baseline assumes 3,000 flights per year at maximum cadence, about eight per day. SpaceX’s S-1 ambition of 100 GW per year implies 10,000 flights per year at 10 MW each. The model assumes this scale would use Starbase in Texas, Florida’s Pad 39A and ten proposed Louisiana pads. Louisiana targets 2029 for its first launch."
+    },
+    "fcc_basis": {
+      "source": "FCC order DA 26-1273, November 25, 2026",
+      "url": "https://docs.fcc.gov/public/attachments/DA-26-1273A1.pdf",
+      "notes": "The Starmind authorization covers a constellation of up to one million satellites. Separate launch permissions and physical capacity remain constraints."
+    },
+    "orbital_cost_basis": {
+      "source": "Bret Johnsen, TomorrowX interview published November 18, 2026",
+      "url": "https://www.youtube.com/watch?v=UTueSKjzdto",
+      "notes": "The CFO cited ground costs in the low-to-mid $30s per watt and potential orbital parity as reuse scales. We assume $42/W during the early ramp and hold that input constant in each run. The ARK benchmark preset uses $32/W. Rivals share the same orbital $/W slider, a generous assumption given SpaceX’s launch economics."
+    },
+    "anthropic_ipo_basis": {
+      "source": "Anthropic November 2026 prospectus · capitalization",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "close_url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm",
+      "notes": "$232.351B pro forma as adjusted for the IPO and concurrent placement. No second equity inflow in the simulation."
+    },
+    "race_shocks": {
+      "log_sigma": {
+        "starship_launches_2028": 0.4,
+        "faa_launch_spectrum_cap": 0.55,
+        "orbital_cost_per_watt_usd": 0.3
+      },
+      "normal_sigma": {
+        "orbital_mw_per_flight": 1.5,
+        "earth_ceiling_2035_gw": 18,
+        "google_2026_gw": 1.5
+      },
+      "notes": "Model assumptions. Before clipping, flight rate, launch ceiling and orbital cost use selected values times exp(log_sigma × Z). The ceiling and cost normals load +0.60 and −0.50 on the rate normal, with independent residuals. Add normal_sigma × Z to MW and GW. All shocks are clipped to slider bounds. Earth capacity is continuous in Monte Carlo and discrete in the 81 scenarios.",
+      "launch_loadings": {
+        "ceiling": 0.6,
+        "cost": -0.5
+      }
+    },
+    "early_cost_basis": {
+      "source": "FUNDA · DeepSpace Compute hardware estimate",
+      "url": "https://fundaai.substack.com/p/deepspace-compute-spcx-could-reach",
+      "notes": "The independent $42–45B estimate for 1.05 GW covers rack hardware at terrestrial prices. Our $42/W is a separate upfront model assumption covering hardware, launch, satellites and cooling."
+    },
+    "ark_cost_basis": {
+      "source": "ARK orbital AI cost comparison · Dealroom coverage",
+      "url": "https://dealroom.co/news/175607-spacex-s-orbital-ai-compute-can-match-data-centres-on-earth-on-cost-by-2/",
+      "primary_url": "https://x.com/wintonARK/status/2125354603579650198",
+      "notes": "ARK’s central orbital case for 2030 is $6.7B/GW-yr. SpaceX’s terrestrial benchmark is $9.7B/GW-yr. The industry terrestrial benchmark is $14.9B/GW-yr. These annual costs per usable GW are separate from the upfront $/W slider."
+    }
+  }
+}

@@ -1,0 +1,212 @@
+.victory-map {
+  container-type:inline-size;
+  min-width:0;
+  padding-top:13px;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.victory-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:5px 12px;
+  flex-wrap:wrap;
+}
+.victory-head > span {color:#525761;font-weight:530;font-size:11.5px}
+.victory-frame {
+  display:grid;
+  grid-template-columns:16px 42px minmax(0,1fr);
+  grid-template-rows:222px auto;
+  margin:15px 0 7px;
+  color:#464c56;
+  font-size:11.5px;
+}
+.victory-y,.victory-x {align-self:center;justify-self:center;font-weight:550}
+.victory-y {writing-mode:vertical-rl;transform:rotate(180deg)}
+.victory-x {grid-column:3;margin-top:27px}
+.victory-surface,.victory-ticks-y {position:relative;min-width:0}
+.victory-ticks-y span,.victory-ticks-x span {
+  position:absolute;
+  font-size:10.75px;
+  line-height:1;
+}
+.victory-ticks-y {margin-block:var(--map-inset)}
+.victory-ticks-y span {right:12px;transform:translateY(-50%)}
+.victory-ticks-x span {top:calc(100% + var(--map-inset) + 11px);transform:translateX(-50%)}
+.victory-surface {
+  margin:var(--map-inset);
+  cursor:crosshair;
+  user-select:none;
+  touch-action:pan-y pinch-zoom;
+  border-radius:11px;
+  isolation:isolate;
+  overflow:visible;
+}
+.victory-surface:focus-visible {outline:2px solid #986918;outline-offset:calc(var(--map-inset) + 3px)}
+.victory-surface > * {pointer-events:none}
+.victory-readings {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+.map-field,.map-field > *,.map-annotations,.victory-live {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.map-annotations {z-index:2;overflow:visible}
+/* The frame extends beyond each endpoint. Its gutter also accepts pointer hits. */
+.victory-surface::before {
+  content:'';
+  position:absolute;
+  inset:calc(-1 * var(--map-inset));
+  border-radius:inherit;
+  background:#fcf9f2;
+  box-shadow:inset 0 0 0 1px #77654436;
+}
+.map-field {z-index:0;border-radius:4px;overflow:hidden;background:#fcf8ef}
+.map-field canvas,.map-field svg {display:block}
+.map-field path {vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.map-ring {stroke-width:.65;stroke-opacity:.19}
+.map-ring.major {stroke-width:.85;stroke-opacity:.39}
+.map-halo {stroke:#fffcf3;stroke-width:5.2;stroke-opacity:.97}
+.map-frontier {stroke:#343b42;stroke-width:1.85}
+.map-annotations span {
+  position:absolute;
+  display:block;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+  z-index:2;
+}
+.map-leader {position:absolute;height:1px;opacity:.65;transform-origin:left center}
+.map-zone {
+  font:560 19px/1.1 var(--serif);
+  letter-spacing:-.025em;
+  text-shadow:0 0 3px #fff9eb,0 1px 7px #fffaf1;
+}
+.map-zone-compact {background:#fffcf3e6;border-radius:5px;padding:2px 4px}
+.map-pin-label,.map-frontier-label {
+  display:block;
+  border-radius:20px;
+  font-size:10.75px;
+  line-height:1.24;
+  padding:4px 9px;
+  font-weight:600;
+  color:#26292e;
+  background:#fffefa;
+  border:1px solid #c4b79b;
+  box-shadow:0 2px 5px #3a2a0b12;
+}
+.map-frontier-label {
+  background:#fffdf6;
+  border-color:#797971;
+  color:#373b3e;
+  font-size:11px;
+}
+.map-level {
+  font-weight:570;
+  font-size:10px;
+  padding:0 4px;
+  border-radius:5px;
+  background:#fffbf0e6;
+}
+.victory-live::before,.victory-live::after {
+  content:'';
+  position:absolute;
+  opacity:.65;
+  z-index:1;
+}
+.victory-live::before {
+  top:var(--vy);
+  left:0;
+  right:0;
+  height:1px;
+  background:repeating-linear-gradient(90deg,#555146 0 3px,transparent 3px 7px);
+}
+.victory-live::after {
+  left:var(--vx);
+  top:0;
+  bottom:0;
+  width:1px;
+  background:repeating-linear-gradient(#555146 0 3px,transparent 3px 7px);
+}
+.victory-live i,.victory-hover {
+  position:absolute;
+  width:13px;
+  height:13px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:#262c32;
+  border:3px solid #fffffb;
+  box-shadow:0 0 0 1.5px #36383a,0 0 0 4px #fffdf57d,0 3px 8px #39333033;
+}
+.victory-live i {left:var(--vx);top:var(--vy);z-index:3}
+.victory-hover {width:9px;height:9px;z-index:4;border-width:2px}
+.victory-tip {
+  position:absolute;
+  z-index:5;
+  width:max-content;
+  max-width:100%;
+  border-radius:11px;
+  padding:10px 13px;
+  color:#474b53;
+  background:#fffdf8fc;
+  border:1px solid #ded5c2;
+  box-shadow:0 5px 18px #2d291e1c;
+  font-size:11.5px;
+  line-height:1.45;
+}
+.victory-tip strong {
+  display:block;
+  font:590 17px/1.25 var(--serif);
+  letter-spacing:-.015em;
+  margin:3px 0;
+}
+.victory-apply {display:block;color:#745118;font-size:11px;font-weight:570}
+.victory-foot {color:#50555d;font-size:11.25px}
+@container (max-width:520px) {
+  .victory-frame {grid-template-columns:12px 33px minmax(0,1fr);grid-template-rows:252px auto}
+  .victory-head h2 {font-size:20px}
+  .victory-head > span,.victory-foot {font-size:10.5px}
+  .victory-ticks-y span,.victory-ticks-x span {font-size:10px}
+  .victory-ticks-y span {right:12px}
+  .map-zone {font-size:14px}
+  .map-pin-label,.map-frontier-label {font-size:10px;padding:4px 6px}
+  .map-level {font-size:9px}
+  .victory-tip {font-size:11px;padding:7px 9px}
+  .victory-tip strong {font-size:15px}
+}
+@container (max-width:300px) {
+  .victory-ticks-x span:nth-child(even) {display:none}
+  .map-zone {font-size:12px}
+}
+
+/* Separate the stress grid from the live surface above it. */
+.map-scores {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  margin-top:10px;
+  border-top:1px solid var(--line);
+  padding-top:9px;
+  color:var(--slate);
+  font-size:11px;
+  gap:8px 16px;
+}
+.map-scores>div {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px}
+.map-scores>div+div {border-left:1px solid var(--line);padding-left:16px}
+.map-scores strong,.map-scores b {font-weight:620;color:var(--ink)}
+.map-scores b {font-size:12px}
+.map-scores span {white-space:nowrap}
+.map-scores small {font-size:10.75px;flex-basis:100%}
+@container (max-width:900px) {
+  .map-scores {grid-template-columns:minmax(0,1fr)}
+  .map-scores>div+div {border:0;padding-left:0}
+}
+@container (max-width:465px) {
+  .map-scores strong {flex-basis:100%}
+  .map-scores>div {column-gap:10px}
+}

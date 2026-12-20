@@ -1,0 +1,389 @@
+v9.2.1 | Engine 2.3.2
+The Superintelligence Simulator
+December 19, 2026  ·  macOS  ·  Node v24.24.0  ·  codex-build
+
+Verification results
+====================
+PASS   node scripts/test.mjs                63/63   7973.869417 ms
+PASS   node scripts/test-analysis.mjs       15/15   3426.306875 ms
+PASS   node scripts/test-offline.mjs        33/33   9262.346833 ms
+PASS   node scripts/audit-accounting.mjs    1,968/1,968
+PASS   node scripts/offline-build.mjs       Two byte-identical builds
+PASS   node --import ./scripts/node-hooks.mjs scripts/report.ts
+       Two byte-identical preset reports. Both input files match.
+
+The Node suite includes 48 shared engine tests and 15 analysis tests.
+The analysis tests also ran separately. All Node checks completed without
+errors, warnings or skips. The offline build step emitted Node’s experimental
+API notice. The offline suite exercises the embedded interface in a VM.
+
+The npm-based commands could not start on this Mac. Neither npm nor npx
+is installed. No Vitest CLI, tsc, ESLint or Next build result is claimed.
+
+npx vitest run
+zsh:1: command not found: npx
+exit 127
+npm test
+zsh:1: command not found: npm
+exit 127
+npx tsc --noEmit
+zsh:1: command not found: npx
+exit 127
+npm run lint
+zsh:1: command not found: npm
+exit 127
+npm run build
+zsh:1: command not found: npm
+exit 127
+
+Neutral standalone · orbital delay sensitivity
+==============================================
+The selected delay anchors the three stress cases. The grid uses all three
+Earth ceilings of 55, 85 and 130 GW at each delay. All nine slider positions
+produced 81 unique combinations, nine for each delay and ceiling pair.
+The offline slider test also checks the live note and scoreboard at 4, 1.5 and 0 years.
+
+Slider y | Delays y | Clear SpaceX | Contested | Clear Rival | Cap wins | Rev wins
+0 | 0 / 1.5 / 3 | 43 | 33 | 5 | 62 | 62
+0.5 | 0.5 / 2 / 3.5 | 35 | 37 | 9 | 57 | 57
+1 | 1 / 2.5 / 4 | 27 | 40 | 14 | 47 | 49
+1.5 | 1.5 / 3 / 4.5 | 20 | 44 | 17 | 42 | 39
+2 | 2 / 3.5 / 5 | 13 | 45 | 23 | 34 | 33
+2.5 | 2.5 / 4 / 5.5 | 7 | 45 | 29 | 24 | 25
+3 | 3 / 4.5 / 6 | 4 | 43 | 34 | 21 | 17
+3.5 | 3.5 / 5 / 6.5 | 1 | 41 | 39 | 14 | 14
+4 | 4 / 5.5 / 7 | 0 | 36 | 45 | 9 | 10
+
+All six individual preset simulations and Monte Carlo outputs matched v9.2.
+Only the Orbital delay preset changed its saved grid counts. The Neutral
+baseline and its 81-case matrix are unchanged at zero delay.
+
+Accounting checks
+=================
+PASS · 6 presets × 2 Earth rules × 2 Apollo choices × (1 selected run + 81 scenarios)
+1968 runs, 78720 quarters, 314880 lab-quarters
+24 selected full ledgers and 24 complete grid summaries match the offline engine.
+Largest absolute numeric residual 9.094947017729282e-13 (ttm).
+0 distressed runs. 656 runs with realized SpaceX peak leverage above 3×.
+All new draws stayed within the opening 3× borrowing test and line limits.
+
+Neutral baseline · SpaceX standalone
+====================================
+2027 guided build rate, Apollo on top. 100 first-year compute flights, $42/W.
+ARK benchmark uses 160 flights and $32/W. All other neutral controls are unchanged.
+
+Clear SpaceX / Contested / Clear Rival    43 / 33 / 5
+Capability wins / revenue wins           62/81 and 62/81
+First capability lead                    2032Q2
+2036 Q4 physical compute                 86.3315 GW, including 37.8657 on Earth and 48.4658 in orbit
+Compute / AI revenue share               54.691% / 43.178%
+Cumulative FCF / NPV, USD billions        -497.86 / -427.56 (no terminal value)
+Peak gross debt, USD billions            686.70 in 2035Q3
+Peak net debt / trailing EBITDA          2.54083×
+Cumulative equity issued, USD billions   426.94
+Annualized market, USD billions          260.00 in 2027Q1 to 12015.38 in 2036Q4
+Monte Carlo capability / revenue         968/1,000 and 948/1,000, seed 20261219
+Distressed draws                         0/1,000
+
+Four-way toggle sensitivity
+===========================
+Earth / Apollo | Clear SpaceX | Contested | Clear Rival | Cap /81 | Rev /81 | MC cap /1000 | MC rev /1000
+Guided / On top | 43 | 33 | 5 | 62 | 62 | 968 | 948
+Guided / Inside | 27 | 37 | 17 | 44 | 34 | 870 | 744
+Existing / On top | 26 | 35 | 20 | 43 | 35 | 856 | 730
+Existing / Inside | 20 | 32 | 29 | 34 | 20 | 714 | 510
+
+Orbital cost sensitivity
+========================
+Upfront $/W | 2036 orbit GW | Cumulative FCF $B | NPV $B | Peak gross debt $B
+32 | 48.47 | 221.18 | -88.15 | 259.93
+42 | 48.47 | -497.86 | -427.56 | 686.70
+70 | 43.44 | -2050.00 | -1160.54 | 1851.13
+
+Six presets and all 24 toggle combinations
+==========================================
+USD billions, GW, share percentages. Grid scores are out of 81. Monte Carlo scores
+and distressed counts are out of 1,000. The first row per preset uses its defaults.
+
+Preset | Earth | Apollo | Clear SX | Contest | Rival | Cap | Rev | MC cap | MC rev | Flip | GW | Earth | Orbit | GW share | Rev share | FCF | NPV | Peak debt | Peak net debt / EBITDA | Distress
+neutral_baseline | Guided | On top | 43 | 33 | 5 | 62 | 62 | 968 | 948 | 2032Q2 | 86.33 | 37.87 | 48.47 | 54.691% | 43.178% | -497.86 | -427.56 | 686.70 | 2.5408 | 0
+neutral_baseline | Guided | Inside | 27 | 37 | 17 | 44 | 34 | 870 | 744 | 2033Q3 | 80.92 | 32.54 | 48.38 | 51.070% | 39.608% | -625.81 | -449.51 | 720.64 | 2.0465 | 0
+neutral_baseline | Existing | On top | 26 | 35 | 20 | 43 | 35 | 856 | 730 | 2033Q3 | 81.00 | 32.53 | 48.47 | 51.316% | 39.843% | -596.39 | -447.77 | 697.46 | 2.5408 | 0
+neutral_baseline | Existing | Inside | 20 | 32 | 29 | 34 | 20 | 714 | 510 | 2034Q3 | 77.21 | 28.82 | 48.39 | 48.731% | 37.241% | -705.00 | -468.48 | 745.92 | 2.0465 | 0
+ark_benchmark | Guided | On top | 78 | 3 | 0 | 81 | 81 | 996 | 990 | 2031Q3 | 120.93 | 18.49 | 102.44 | 61.752% | 47.226% | -715.49 | -580.74 | 988.27 | 2.4240 | 0
+ark_benchmark | Guided | Inside | 73 | 8 | 0 | 79 | 74 | 991 | 976 | 2032Q1 | 117.02 | 15.44 | 101.58 | 59.869% | 45.260% | -766.42 | -575.16 | 988.60 | 2.0484 | 0
+ark_benchmark | Existing | On top | 69 | 11 | 1 | 78 | 70 | 992 | 976 | 2032Q1 | 117.56 | 16.42 | 101.15 | 60.071% | 45.801% | -725.39 | -572.94 | 976.73 | 2.4240 | 0
+ark_benchmark | Existing | Inside | 63 | 16 | 2 | 73 | 57 | 982 | 944 | 2032Q3 | 114.14 | 13.87 | 100.27 | 58.443% | 43.952% | -783.81 | -571.47 | 980.38 | 2.0541 | 0
+honest_bear_spacex | Guided | On top | 0 | 0 | 81 | 0 | 0 | 0 | 0 | Never | 33.53 | 31.59 | 1.94 | 27.062% | 26.229% | 1022.42 | 359.50 | 87.58 | 3.4255 | 0
+honest_bear_spacex | Guided | Inside | 0 | 0 | 81 | 0 | 0 | 0 | 0 | Never | 30.75 | 28.81 | 1.94 | 24.777% | 24.186% | 954.82 | 345.46 | 87.58 | 3.3466 | 0
+honest_bear_spacex | Existing | On top | 0 | 0 | 81 | 0 | 0 | 0 | 0 | Never | 31.53 | 29.60 | 1.94 | 25.454% | 24.827% | 982.17 | 350.71 | 87.58 | 3.4255 | 0
+honest_bear_spacex | Existing | Inside | 0 | 0 | 81 | 0 | 0 | 0 | 0 | Never | 30.28 | 28.35 | 1.94 | 24.400% | 23.858% | 945.20 | 343.31 | 87.58 | 3.3466 | 0
+anthropic_walks_early | Guided | On top | 39 | 34 | 8 | 59 | 58 | 947 | 906 | 2032Q3 | 84.87 | 36.47 | 48.40 | 53.614% | 42.584% | -569.30 | -457.27 | 740.70 | 3.3285 | 0
+anthropic_walks_early | Guided | Inside | 27 | 36 | 18 | 45 | 34 | 858 | 737 | 2033Q2 | 80.50 | 32.12 | 48.38 | 50.802% | 39.872% | -649.47 | -472.08 | 746.10 | 3.2352 | 0
+anthropic_walks_early | Existing | On top | 20 | 33 | 28 | 34 | 25 | 785 | 607 | 2034Q1 | 78.16 | 29.75 | 48.41 | 49.373% | 38.450% | -674.28 | -475.14 | 723.71 | 3.3285 | 0
+anthropic_walks_early | Existing | Inside | 20 | 32 | 29 | 34 | 22 | 717 | 521 | 2034Q2 | 77.12 | 28.74 | 48.39 | 48.671% | 37.738% | -709.86 | -483.72 | 742.99 | 3.2352 | 0
+orbital_delayed_faa_cap | Guided | On top | 0 | 36 | 45 | 10 | 14 | 201 | 402 | Never | 46.13 | 37.81 | 8.31 | 37.441% | 33.745% | 1176.34 | 380.98 | 148.03 | 2.5408 | 0
+orbital_delayed_faa_cap | Guided | Inside | 0 | 9 | 72 | 0 | 0 | 33 | 40 | Never | 40.79 | 32.47 | 8.31 | 32.917% | 29.398% | 997.14 | 335.59 | 105.12 | 2.0465 | 0
+orbital_delayed_faa_cap | Existing | On top | 0 | 9 | 72 | 0 | 0 | 37 | 79 | Never | 40.80 | 32.48 | 8.31 | 33.114% | 29.696% | 1032.83 | 340.36 | 123.48 | 2.5408 | 0
+orbital_delayed_faa_cap | Existing | Inside | 0 | 0 | 81 | 0 | 0 | 13 | 10 | Never | 37.08 | 28.76 | 8.31 | 29.924% | 26.655% | 897.97 | 307.26 | 89.53 | 2.0465 | 0
+spacex_tesla_merged | Guided | On top | 70 | 11 | 0 | 79 | 76 | 999 | 994 | 2031Q2 | 90.67 | 41.90 | 48.77 | 57.366% | 45.152% | -439.72 | -397.10 | 449.79 | 2.1794 | 0
+spacex_tesla_merged | Guided | Inside | 63 | 18 | 0 | 75 | 61 | 999 | 962 | 2032Q1 | 87.52 | 38.75 | 48.77 | 55.129% | 42.741% | -577.01 | -431.46 | 533.52 | 1.5931 | 0
+spacex_tesla_merged | Existing | On top | 70 | 11 | 0 | 78 | 77 | 999 | 990 | 2031Q2 | 91.49 | 42.73 | 48.77 | 57.886% | 45.657% | -425.72 | -394.60 | 451.30 | 2.1794 | 0
+spacex_tesla_merged | Existing | Inside | 65 | 16 | 0 | 76 | 66 | 999 | 968 | 2031Q4 | 89.25 | 40.49 | 48.77 | 56.223% | 43.857% | -533.50 | -420.07 | 516.78 | 1.5931 | 0
+
+Neutral 81-case matrix · guided, Apollo on top
+==============================================
+Delay y | Google GW | Earth ceiling GW | Edge % | Verdict | Margin | Capability leader | Revenue leader | First lead year | Compute share | AI revenue share
+0 | 5 | 55 | 0 | clearSpaceX | 21.922% | SpaceX | SpaceX | 2031 | 60.236% | 47.543%
+0 | 5 | 55 | 50 | clearSpaceX | 18.190% | SpaceX | SpaceX | 2031 | 60.236% | 46.204%
+0 | 5 | 55 | 100 | clearSpaceX | 13.813% | SpaceX | SpaceX | 2032 | 60.235% | 44.673%
+0 | 5 | 85 | 0 | clearSpaceX | 17.879% | SpaceX | SpaceX | 2031 | 55.423% | 45.211%
+0 | 5 | 85 | 50 | clearSpaceX | 13.899% | SpaceX | SpaceX | 2031 | 55.421% | 43.817%
+0 | 5 | 85 | 100 | clearSpaceX | 9.233% | SpaceX | SpaceX | 2032 | 55.420% | 42.233%
+0 | 5 | 130 | 0 | clearSpaceX | 12.976% | SpaceX | SpaceX | 2031 | 50.983% | 42.798%
+0 | 5 | 130 | 50 | clearSpaceX | 8.630% | SpaceX | SpaceX | 2031 | 50.907% | 41.315%
+0 | 5 | 130 | 100 | contested | 3.501% | SpaceX | SpaceX | 2033 | 50.796% | 39.630%
+0 | 6.5 | 55 | 0 | clearSpaceX | 20.694% | SpaceX | SpaceX | 2031 | 59.668% | 46.643%
+0 | 6.5 | 55 | 50 | clearSpaceX | 16.886% | SpaceX | SpaceX | 2032 | 59.668% | 45.288%
+0 | 6.5 | 55 | 100 | clearSpaceX | 12.422% | SpaceX | SpaceX | 2033 | 59.668% | 43.743%
+0 | 6.5 | 85 | 0 | clearSpaceX | 16.395% | SpaceX | SpaceX | 2031 | 54.692% | 44.293%
+0 | 6.5 | 85 | 50 | clearSpaceX | 12.325% | SpaceX | SpaceX | 2032 | 54.691% | 42.882%
+0 | 6.5 | 85 | 100 | clearSpaceX | 7.552% | SpaceX | SpaceX | 2033 | 54.690% | 41.282%
+0 | 6.5 | 130 | 0 | clearSpaceX | 11.179% | SpaceX | SpaceX | 2031 | 50.027% | 41.763%
+0 | 6.5 | 130 | 50 | clearSpaceX | 6.715% | SpaceX | SpaceX | 2032 | 49.946% | 40.259%
+0 | 6.5 | 130 | 100 | contested | 1.471% | SpaceX | SpaceX | 2034 | 49.853% | 38.563%
+0 | 8 | 55 | 0 | clearSpaceX | 19.436% | SpaceX | SpaceX | 2032 | 59.070% | 45.730%
+0 | 8 | 55 | 50 | clearSpaceX | 15.552% | SpaceX | SpaceX | 2033 | 59.069% | 44.359%
+0 | 8 | 55 | 100 | clearSpaceX | 10.997% | SpaceX | SpaceX | 2033 | 59.069% | 42.799%
+0 | 8 | 85 | 0 | clearSpaceX | 14.861% | SpaceX | SpaceX | 2032 | 53.909% | 43.330%
+0 | 8 | 85 | 50 | clearSpaceX | 10.697% | SpaceX | SpaceX | 2033 | 53.908% | 41.900%
+0 | 8 | 85 | 100 | clearSpaceX | 5.814% | SpaceX | SpaceX | 2034 | 53.907% | 40.283%
+0 | 8 | 130 | 0 | clearSpaceX | 9.346% | SpaceX | SpaceX | 2032 | 49.036% | 40.684%
+0 | 8 | 130 | 50 | contested | 4.762% | SpaceX | SpaceX | 2033 | 48.949% | 39.155%
+0 | 8 | 130 | 100 | contested | -0.601% | Google | SpaceX | Never | 48.865% | 37.412%
+1.5 | 5 | 55 | 0 | clearSpaceX | 15.801% | SpaceX | SpaceX | 2032 | 54.461% | 41.718%
+1.5 | 5 | 55 | 50 | clearSpaceX | 11.680% | SpaceX | SpaceX | 2033 | 54.460% | 40.275%
+1.5 | 5 | 55 | 100 | clearSpaceX | 6.848% | SpaceX | SpaceX | 2034 | 54.460% | 38.653%
+1.5 | 5 | 85 | 0 | clearSpaceX | 12.667% | SpaceX | SpaceX | 2031 | 50.689% | 40.523%
+1.5 | 5 | 85 | 50 | clearSpaceX | 8.357% | SpaceX | SpaceX | 2033 | 50.687% | 39.054%
+1.5 | 5 | 85 | 100 | contested | 3.303% | SpaceX | SpaceX | 2035 | 50.686% | 37.401%
+1.5 | 5 | 130 | 0 | clearSpaceX | 9.298% | SpaceX | SpaceX | 2031 | 47.327% | 39.417%
+1.5 | 5 | 130 | 50 | contested | 4.788% | SpaceX | SpaceX | 2033 | 47.325% | 37.925%
+1.5 | 5 | 130 | 100 | contested | -0.496% | Google | SpaceX | Never | 47.322% | 36.223%
+1.5 | 6.5 | 55 | 0 | clearSpaceX | 14.350% | SpaceX | SpaceX | 2032 | 53.788% | 40.709%
+1.5 | 6.5 | 55 | 50 | clearSpaceX | 10.141% | SpaceX | SpaceX | 2033 | 53.787% | 39.252%
+1.5 | 6.5 | 55 | 100 | clearSpaceX | 5.203% | SpaceX | SpaceX | 2035 | 53.787% | 37.618%
+1.5 | 6.5 | 85 | 0 | clearSpaceX | 10.985% | SpaceX | SpaceX | 2032 | 49.874% | 39.529%
+1.5 | 6.5 | 85 | 50 | clearSpaceX | 6.572% | SpaceX | SpaceX | 2033 | 49.873% | 38.045%
+1.5 | 6.5 | 85 | 100 | contested | 1.397% | SpaceX | SpaceX | 2036 | 49.872% | 36.368%
+1.5 | 6.5 | 130 | 0 | clearSpaceX | 7.388% | SpaceX | SpaceX | 2032 | 46.377% | 38.366%
+1.5 | 6.5 | 130 | 50 | contested | 2.760% | SpaceX | SpaceX | 2035 | 46.375% | 36.852%
+1.5 | 6.5 | 130 | 100 | contested | -2.576% | Google | SpaceX | Never | 46.373% | 35.126%
+1.5 | 8 | 55 | 0 | clearSpaceX | 12.856% | SpaceX | SpaceX | 2033 | 53.079% | 39.675%
+1.5 | 8 | 55 | 50 | clearSpaceX | 8.554% | SpaceX | SpaceX | 2034 | 53.079% | 38.203%
+1.5 | 8 | 55 | 100 | contested | 3.508% | SpaceX | SpaceX | 2036 | 53.079% | 36.565%
+1.5 | 8 | 85 | 0 | clearSpaceX | 9.265% | SpaceX | SpaceX | 2033 | 49.019% | 38.496%
+1.5 | 8 | 85 | 50 | contested | 4.746% | SpaceX | SpaceX | 2035 | 49.018% | 36.988%
+1.5 | 8 | 85 | 100 | contested | -0.544% | Google | Google | Never | 49.017% | 35.302%
+1.5 | 8 | 130 | 0 | clearSpaceX | 5.444% | SpaceX | SpaceX | 2033 | 45.406% | 37.264%
+1.5 | 8 | 130 | 50 | contested | 0.696% | SpaceX | Google | 2036 | 45.405% | 35.707%
+1.5 | 8 | 130 | 100 | contested | -4.587% | Google | Google | Never | 45.403% | 34.019%
+3 | 5 | 55 | 0 | clearSpaceX | 7.892% | SpaceX | SpaceX | 2032 | 45.666% | 37.105%
+3 | 5 | 55 | 50 | contested | 3.299% | SpaceX | SpaceX | 2035 | 45.666% | 35.601%
+3 | 5 | 55 | 100 | contested | -2.028% | Google | SpaceX | Never | 45.665% | 33.921%
+3 | 5 | 85 | 0 | clearSpaceX | 6.497% | SpaceX | SpaceX | 2032 | 44.034% | 37.068%
+3 | 5 | 85 | 50 | contested | 1.819% | SpaceX | SpaceX | 2035 | 44.032% | 35.556%
+3 | 5 | 85 | 100 | contested | -3.504% | Google | SpaceX | Never | 44.031% | 33.854%
+3 | 5 | 130 | 0 | clearSpaceX | 5.355% | SpaceX | SpaceX | 2032 | 42.959% | 37.023%
+3 | 5 | 130 | 50 | contested | 0.605% | SpaceX | SpaceX | 2036 | 42.957% | 35.493%
+3 | 5 | 130 | 100 | contested | -4.679% | Google | Google | Never | 42.954% | 33.785%
+3 | 6.5 | 55 | 0 | clearSpaceX | 6.105% | SpaceX | SpaceX | 2033 | 44.821% | 35.995%
+3 | 6.5 | 55 | 50 | contested | 1.402% | SpaceX | Google | 2036 | 44.821% | 34.468%
+3 | 6.5 | 55 | 100 | contested | -3.902% | Google | Google | Never | 44.820% | 32.827%
+3 | 6.5 | 85 | 0 | contested | 4.519% | SpaceX | SpaceX | 2033 | 43.073% | 35.999%
+3 | 6.5 | 85 | 50 | contested | -0.278% | Google | Google | Never | 43.072% | 34.442%
+3 | 6.5 | 85 | 100 | clearRival | -5.502% | Google | Google | Never | 43.070% | 32.798%
+3 | 6.5 | 130 | 0 | contested | 3.219% | SpaceX | SpaceX | 2033 | 41.901% | 35.923%
+3 | 6.5 | 130 | 50 | contested | -1.626% | Google | Google | Never | 41.899% | 34.335%
+3 | 6.5 | 130 | 100 | clearRival | -6.771% | Google | Google | Never | 41.898% | 32.707%
+3 | 8 | 55 | 0 | contested | 4.245% | SpaceX | Google | 2035 | 43.934% | 34.845%
+3 | 8 | 55 | 50 | contested | -0.564% | Google | Google | Never | 43.934% | 33.305%
+3 | 8 | 55 | 100 | clearRival | -5.761% | Google | Google | Never | 43.934% | 31.735%
+3 | 8 | 85 | 0 | contested | 2.478% | SpaceX | Google | 2035 | 42.067% | 34.873%
+3 | 8 | 85 | 50 | contested | -2.368% | Google | Google | Never | 42.066% | 33.297%
+3 | 8 | 85 | 100 | clearRival | -7.458% | Google | Google | Never | 42.065% | 31.733%
+3 | 8 | 130 | 0 | contested | 1.011% | SpaceX | Google | 2036 | 40.802% | 34.748%
+3 | 8 | 130 | 50 | contested | -3.813% | Google | Google | Never | 40.800% | 33.159%
+3 | 8 | 130 | 100 | clearRival | -8.818% | Google | Google | Never | 40.798% | 31.612%
+
+Release SHA-256
+===============
+6bec5d76998bd529a25fd8abb92bd7b95fdf8cb7cde9806c76cf91ffab5a937b  src/engine/grid.ts
+8a8eb3d830b63a844e79fac01f29688e625ece4ea64590968c69286d81c9acd2  Simulator.html
+c84b1f6420bf269b85fcb8f65182f43d85f19b1978434717f7ef512c64076699  preset-results.json
+fbe1e59c209409fa01fe1c7f76263e8aa629db47d04b3462957dc335bab29fed  inputs.json
+fbe1e59c209409fa01fe1c7f76263e8aa629db47d04b3462957dc335bab29fed  data/inputs.json
+6c55dbc3788611c08bc8156a45b601aa27dba20b2a49ed8503dbd8f6b31183b6  public/og-card.png
+fa8bbb540b2799230b3beb4488b07bcdc62937cf04bc0d1d04c0e8231bb21340  package.json
+658271d30d24d8281f0b160d3c754442643653041326f9ef6c0b6fb4af6a91ea  src/engine/montecarlo.ts
+
+Unchanged since 2.3.1 · SHA-256
+===============================
+4c4787dfbf7adc4e26a209421e1a6584e068ea6e399f629c7e38b1b51c4c211e  src/engine/simulator.ts
+197d67866345a990c7a98c2a593f41e1e5f9af9d264ae16e6cefa767d240b246  src/engine/prng.ts
+5e37b04c5f9bf84019e9dd90d087a66eb329417ed901be5e57d32d239873ae18  src/engine/types.ts
+7e5c9e8fdbf164757409c6dbed5c905c5e7cf08ee510b8c81c1f062a3ad0aa87  src/lib/analysis.ts
+d5c46fe3cd460d7343931c5440fe7ea1638735f63691459abb0e68f2ef0e5ced  src/lib/comparison.ts
+818ce032229210aef7ab874ca610cce5e42beabf429ffacc1e8cd72f0d60cdc0  src/lib/frontier.ts
+1d02d033510217498cb7d84831359e1415c5d4e8cea32bec64663704d0b97fdc  scripts/audit-accounting.mjs
+3a0153a5ac86f27cfeb8ff2dec1af6b408f4d1edc0f466d532d244c79669bc79  scripts/report.ts
+
+Standalone generation
+=====================
+Built Simulator.html (281884 bytes)
+(node:80997) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+node scripts/test.mjs
+=====================
+✔ uses identical v2.3.2 inputs, Q3 balances with Anthropic IPO proceeds and year-end operating volumes (3.608625ms)
+✔ checks every quarter of 1 + 81 + 1,000 runs for neutral_baseline (289.000833ms)
+✔ checks every quarter of 1 + 81 + 1,000 runs for ark_benchmark (248.827ms)
+✔ checks every quarter of 1 + 81 + 1,000 runs for honest_bear_spacex (249.060833ms)
+✔ checks every quarter of 1 + 81 + 1,000 runs for anthropic_walks_early (245.090042ms)
+✔ checks every quarter of 1 + 81 + 1,000 runs for orbital_delayed_faa_cap (244.268ms)
+✔ checks every quarter of 1 + 81 + 1,000 runs for spacex_tesla_merged (263.392ms)
+✔ all 52 parameters independently change a real result at their endpoints (15.348416ms)
+✔ SpaceX loses over 60% of each honest bear grid (12.024334ms)
+✔ closes once with six quarters of drag and distinguishes missing leads from earlier ones (0.89825ms)
+✔ retains fixed cost references without charging overhead already in operating margins twice (0.440916ms)
+✔ repeats the entire 1,000-run distribution bit for bit (408.4655ms)
+✔ clips all six race shocks to the live slider limits and tracks their specified distributions (9.078708ms)
+✔ uses all six shocks on the simulated paths without disturbing the original delay stream (139.644667ms)
+✔ responds to the allocation and Apollo toggles and both starting Google power and the global Earth ceiling (813.92025ms)
+✔ retains a chance of loss in every shipped preset with contested grid cases (743.890833ms)
+✔ flags exactly the Monte Carlo paths with unpaid bills, even if they recover before 2036 (151.176292ms)
+✔ keeps presets, deliberate resets, comparison mode and custom seeds through URL round trips (1.9525ms)
+✔ rejects impossible dates, unknown modes, non-finite values and invalid seeds in links (1.853541ms)
+✔ limits the freeze to four quarters and starts orbital deployment on schedule (0.270792ms)
+✔ matches the two specified latent correlations and the freeze distribution (5.72675ms)
+✔ remains finite under 2,000 endpoint combinations in both modes, including shortfalls and recovery (330.73ms)
+✔ reconciles 2027 visibility, cash plans, Apollo equipment and affordability for every lab (1.565209ms)
+✔ matches Apollo equipment to Earth assets once, then retires the liability over 20 quarters (1.045542ms)
+✔ uses actual year-end 2027 Earth GW to grow one shared pool for both request rules (5.580833ms)
+✔ orders cheaper useful power first, then recycles residual funds across Earth and orbit (5.99825ms)
+✔ rations replacement silicon globally before growth, including dedicated Tesla supply (1.049292ms)
+✔ bills each lease recipient exactly for the GW received and conserves both dollars and power (1.410708ms)
+✔ prorates the final contracted GW at $120.5B and keeps subsequent spot payments separate (0.188958ms)
+✔ keeps segment operating contributions separate from AI sales and AI margin compression (0.52525ms)
+✔ depreciates every vintage, carries losses without refunds and adds depreciation back once (1.061792ms)
+✔ pays refresh before expansion and removes unrefreshed GW exactly once at each vintage expiry (2.509167ms)
+✔ annualizes four-quarter EBITDA and applies net debt, market value and buffer limits per lab (1.91425ms)
+✔ issues equity only on demand before borrowing, then repays only from surplus after the reserve (1.705625ms)
+✔ checks the delay and isolates lost lease receipts from the return of leased compute (4.323125ms)
+✔ adds Terafab only where shared chip supply actually constrains construction (4.032667ms)
+✔ opens at $65B of customer AI sales with plausible lab shares and 2027 OpenAI burn (0.241ms)
+✔ keeps the starting market fixed and bounds effective spending through demand shocks (5.05175ms)
+✔ exposes the v2.3.2 controls and retains the Tesla preset ranges (0.091042ms)
+✔ turns annual launch cadence and MW per flight into a quarterly plan before funding and chip limits (0.914042ms)
+✔ separates the merged Megapack and data advantages from the unchanged Tesla balance sheet (1.075333ms)
+✔ preserves both advantages and disadvantages in proportion to research edge persistence (0.539542ms)
+✔ shifts the neutral scoreboard with the selected delay without clipping the two later stress cases (32.838709ms)
+✔ matches all 81 shifted combinations in merged mode while retaining non-axis controls (22.27175ms)
+✔ keeps a five percent lead contested and compares SpaceX to the strongest of all three rivals (65.292834ms)
+✔ isolates the exit and checks the same exit under the earlier bundled churn and leasing settings (0.843417ms)
+✔ ties both allocation rules and the merged preset to the versioned peak debt, grid, capacity and first-lead audit (67.517584ms)
+✔ reproduces v2.3.2 baseline leaders and reconciles ten years of cash, facility principal and revolver flows (0.256208ms)
+✔ Victory map matches 549 direct simulations per preset at every native slider position (890.675083ms)
+✔ Victory margins include OpenAI and Anthropic as potential leaders and runners-up (293.288125ms)
+✔ Victory map reuses a surface for axis moves but invalidates it on other inputs and mode (219.439166ms)
+✔ Tornado uses both input endpoints of all 52 controls and ranks the largest eight absolute swings (254.919791ms)
+✔ Tornado keeps decreasing inputs directional and tied zero swings in control order (15.120375ms)
+✔ Top drivers cache keys include the mode and every parameter, even both map axes (1484.809834ms)
+✔ Merger deltas use matched runs and distinguish pp, absolute GW, quarterly FCF, cash and cumulative FCF (1.764833ms)
+✔ Flip time is unavailable if either or both runs never lead (0.575792ms)
+✔ Timeline marks the first actual merger, orbital power and capability lead in each preset (0.924916ms)
+✔ Timeline retains simultaneous milestones and orders a lead before delayed orbital compute (0.301791ms)
+✔ Toggle sensitivity recomputes each of the four 81-case grids in the selected entity mode (346.723333ms)
+✔ Orbital cost sensitivity matches actual orbit, cumulative FCF, NPV and peak gross debt for every preset (7.07975ms)
+✔ Financial context follows annualized market endpoints, orbital discount and the final direction of share (0.767334ms)
+✔ X intents use live results, preserve the encoded hosted scenario and omit local paths and stale URL data (34.352208ms)
+✔ preview metadata uses the current public origin, honors SITE_URL and rejects invalid hosts (8.113458ms)
+ℹ tests 63
+ℹ suites 0
+ℹ pass 63
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7973.869417
+
+node scripts/test-analysis.mjs
+==============================
+✔ Victory map matches 549 direct simulations per preset at every native slider position (891.190625ms)
+✔ Victory margins include OpenAI and Anthropic as potential leaders and runners-up (278.879958ms)
+✔ Victory map reuses a surface for axis moves but invalidates it on other inputs and mode (207.6645ms)
+✔ Tornado uses both input endpoints of all 52 controls and ranks the largest eight absolute swings (249.330167ms)
+✔ Tornado keeps decreasing inputs directional and tied zero swings in control order (14.318833ms)
+✔ Top drivers cache keys include the mode and every parameter, even both map axes (1399.295458ms)
+✔ Merger deltas use matched runs and distinguish pp, absolute GW, quarterly FCF, cash and cumulative FCF (1.725167ms)
+✔ Flip time is unavailable if either or both runs never lead (0.582042ms)
+✔ Timeline marks the first actual merger, orbital power and capability lead in each preset (0.962125ms)
+✔ Timeline retains simultaneous milestones and orders a lead before delayed orbital compute (0.354292ms)
+✔ Toggle sensitivity recomputes each of the four 81-case grids in the selected entity mode (329.57725ms)
+✔ Orbital cost sensitivity matches actual orbit, cumulative FCF, NPV and peak gross debt for every preset (6.653584ms)
+✔ Financial context follows annualized market endpoints, orbital discount and the final direction of share (0.76ms)
+✔ X intents use live results, preserve the encoded hosted scenario and omit local paths and stale URL data (32.897333ms)
+✔ preview metadata uses the current public origin, honors SITE_URL and rejects invalid hosts (7.847458ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3426.306875
+
+node scripts/test-offline.mjs
+=============================
+✔ the standalone engine reproduces every saved opening and closing ledger, grid split and seeded Monte Carlo summary (1499.687292ms)
+✔ v2.3.2 embeds the same calibrated inputs, post-IPO cash and both Apollo treatments (1.516041ms)
+✔ offline ledgers conserve cash, debt, equipment, depreciation, losses, power and lease payments every quarter (12.659875ms)
+✔ offline deliveries pay for chip refresh, retire uncovered GW and split the shared Earth pool by affordable demand (29.898166ms)
+✔ offline matched runs capture orbital delay, lost lease income and dedicated silicon relief (7.039167ms)
+✔ the audit identifies unpaid bills and Monte Carlo flags each distressed run once using 1-based indices (552.37375ms)
+✔ offline preset controls agree with the headless report for every scenario (194.652875ms)
+✔ the delay slider moves all 81 rows and the scoreboard together, including stress delays beyond four years (90.655292ms)
+✔ v2.3.2 varies Google starting GW and the shared ceiling, keeps growth and orbital cost, and classifies all 81 margins (129.879792ms)
+✔ offline wiring for all 52 controls, reset, 101 audit entries and custom links (1931.390542ms)
+✔ the baseline audit reconciles 2027 guidance, identifies OpenAI proxies and links to direct sources (29.273375ms)
+✔ new allocation, ceiling and financing controls survive links, update equity issuance and reset (358.871167ms)
+✔ orbital scale, cost and research persistence change the live run, survive shared links and reset independently (371.205708ms)
+✔ offline chart markup at phone and desktop widths, including seeded fan and flip counts (542.677792ms)
+✔ Share on X follows the current scenario, links HTTP(S) exactly and never shares file paths (362.295042ms)
+✔ the standalone page references the full-size 1200 × 630 Open Graph and X preview (0.776916ms)
+✔ all four allocation × Apollo rows use full live grids and follow controls while the audit stays open (453.232709ms)
+✔ the outlook reconciles three live cost cases to orbital capacity, cumulative FCF, NPV and peak gross debt (137.515375ms)
+✔ export requests 1200 × 675 PNG and draws the footer in all modes (117.566708ms)
+✔ the masthead and footer expose the same configurable repository and the full thesis (0.416834ms)
+✔ all 52 settings are visibly classified, separately from their factual references (30.841333ms)
+✔ the ARK reference stays fixed while the live capability comparison follows presets and mode (235.004417ms)
+✔ Model & Sources explains all five loops, the disclosed anchors and the selected merger settings (159.611459ms)
+✔ PNG copy and both scores stay tied to the selected preset, active mode and 2036 shares (841.531458ms)
+✔ orbital icons are available to Next, the standalone file and local preview (0.481584ms)
+✔ all slider outputs keep units on a single tabular line and expose the default tick (30.13725ms)
+✔ Victory map tooltip, click, keyboard and scenario link agree on both axes (277.586541ms)
+✔ Top drivers renders eight ranked endpoint intervals and recomputes after a mode change (127.731917ms)
+✔ all four time series start complete, reveal, pause, scrub, show milestones and reset (160.716916ms)
+✔ decade playback completes once and cancels pending ticks when leaving the time series (60.971417ms)
+✔ delta PNG and executive strip show the same signed changes, flip direction and selected preset (374.863167ms)
+✔ the Delta card still prints only one amount per cell when FCF and cash reach trillions (48.327333ms)
+✔ copied filing summary separates reported, guidance and calibrated amounts (85.354542ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9262.346833

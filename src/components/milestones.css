@@ -1,0 +1,50 @@
+/* One mark per milestone, on the same inset rail as the native range thumb. */
+.time-track {height:40px}
+.time-marks {
+  --inset:34px;
+  --slot:70px;
+  font-size:10.5px;
+  line-height:12px;
+  font-weight:540;
+  letter-spacing:-.01em;
+  color:#585144;
+}
+.time-mark {
+  --start:var(--inset);
+  --end:calc(100% - var(--inset));
+  --caption:clamp(var(--start),var(--tick),var(--end));
+  position:absolute;
+  inset:0;
+}
+/* Each lane contains at most two captions. Reserve space at both edges. */
+.time-mark.first {--end:calc(100% - var(--inset) - var(--slot))}
+.time-mark.second {--start:min(var(--end),calc(max(var(--inset),var(--peer)) + var(--slot)))}
+.time-mark i {
+  left:var(--tick);
+  width:6px;
+  height:6px;
+  border-radius:1px;
+  background:#815c21;
+}
+.time-mark > span {
+  position:absolute;
+  bottom:0;
+  left:var(--caption);
+  transform:translateX(-50%);
+  white-space:nowrap;
+}
+.time-mark.above > span {top:0;bottom:auto}
+.time-mark:last-child > span {left:auto;right:-6px;transform:none}
+.time-mark:last-child i {border-radius:50%}
+@container (min-width:710px) {
+  .time-marks:not(.crowded) .time-mark.above > span {top:auto;bottom:0}
+}
+@container (max-width:550px) {
+  .time-marks {--inset:31px;--slot:65px;font-size:10px}
+}
+@container (max-width:325px) {
+  .decade {grid-template-columns:minmax(0,1fr) 62px 26px;row-gap:4px}
+  .time-track {grid-column:1/-1;grid-row:1}
+  #play-decade {justify-self:start;width:124px}
+  #play-decade span {display:inline}
+}
