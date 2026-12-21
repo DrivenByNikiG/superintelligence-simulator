@@ -800,10 +800,10 @@ test('the standalone page references the full-size 1200 × 630 Open Graph and X 
   for(const prefix of ['og','twitter']){
     assert.match(meta.get(prefix+':title'),/The Superintelligence Simulator/)
     assert.ok(meta.get(prefix+':description')?.trim())
-    assert.match(meta.get(prefix+':image'),/\/og-card\.png$/)
+    assert.match(meta.get(prefix+':image'),/\/og-card-v2\.png$/)
   }
   assert.equal(meta.get('twitter:card'),'summary_large_image')
-  const png=readFileSync('public/og-card.png')
+  const png=readFileSync('public/og-card-v2.png')
   assert.deepEqual([...png.subarray(0,8)],[137,80,78,71,13,10,26,10])
   assert.equal(png.toString('ascii',12,16),'IHDR')
   assert.equal(png.readUInt32BE(16),1200)

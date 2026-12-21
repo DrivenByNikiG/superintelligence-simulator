@@ -4,12 +4,12 @@ import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 export function respond(request,response){
   const path=request.url.split('?')[0]
-  const icon=path==='/og-card.png'||path==='/favicon.ico'||path==='/icon.svg'
+  const icon=path==='/og-card-v2.png'||path==='/favicon.ico'||path==='/icon.svg'
   if((!icon&&!['/','/Simulator.html'].includes(path))||!['GET','HEAD'].includes(request.method)){
     response.writeHead(404)
     return response.end()
   }
-  const [asset,type]=path==='/og-card.png'?['../public/og-card.png','image/png']:
+  const [asset,type]=path==='/og-card-v2.png'?['../public/og-card-v2.png','image/png']:
     path==='/favicon.ico'?['../public/favicon.ico','image/x-icon']:
     path==='/icon.svg'?['../src/app/icon.svg','image/svg+xml']:['../Simulator.html','text/html; charset=utf-8']
   const body=readFileSync(new URL(asset,import.meta.url))

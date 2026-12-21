@@ -1,7 +1,7 @@
 import { sliderReadout } from '../lib/units'
 import { controls, presets, selectPreset, type Scenario } from '../lib/scenario'
 import { PRODUCT_TITLE, modeLabels, presetLabels } from '../lib/editorial'
-import { comparisonRows, signedChange } from '../lib/comparison'
+import { comparisonRows, formatCash, signedChange } from '../lib/comparison'
 import type { ParameterId } from '../engine/types'
 import type { Result } from './Scoreboard'
 
@@ -194,10 +194,10 @@ export function renderCard(ctx: CanvasRenderingContext2D, state: Scenario, resul
   print(modeLabels[state.mode], 1150, 147, 448, 29, ink, 600, sans, 'right')
 
   ctx.fillStyle = '#FFFFFF'
-  ctx.fillRect(50, 174, 1100, 339)
+  ctx.fillRect(50, 174, 1100, 342)
   ctx.strokeStyle = rule
   ctx.lineWidth = 1
-  ctx.strokeRect(50.5, 174.5, 1099, 338)
+  ctx.strokeRect(50.5, 174.5, 1099, 341)
   const metrics = [
     ['Capability wins', grid.capabilityWins + ' / ' + grid.total],
     ['Revenue wins', grid.revenueWins + ' / ' + grid.total],
@@ -207,12 +207,33 @@ export function renderCard(ctx: CanvasRenderingContext2D, state: Scenario, resul
   ]
   metrics.forEach(([label, value], i) => {
     const start = 50 + i * 220
-    if (i) line(start + 0.5, 198, start + 0.5, 271)
-    print(label, start + 24, 216, 178, 17, slate)
-    print(value, start + 24, 268, 174, 46, i ? ink : gold, 600, serif)
+    if (i) line(start + 0.5, 190, start + 0.5, 252)
+    print(label, start + 24, 206, 178, 17, slate)
+    print(value, start + 24, 252, 174, 42, i ? ink : gold, 600, serif)
   })
-  line(75, 293.5, 1125, 293.5)
-  print('AI revenue share', 75, 327, 224, 20, ink, 650)
+
+  // SpaceX 2036 financials, formatted exactly like the scoreboard outlook.
+  const sx = run.final.labs.spacex
+  const peak = run.peakNetDebtToEbitda
+  const finance: [string, string][] = [
+    ['2036 Revenue', formatCash(sx.revenue * 4) + '/yr'],
+    ['2036 EBITDA', formatCash(sx.ebitdaTTM) + '/yr'],
+    ['2036 Cash', formatCash(sx.cash)],
+    ['Peak Net Debt', peak === null ? 'N/A' : peak.toFixed(2) + '×'],
+  ]
+  ctx.fillStyle = '#FBF8F1'
+  ctx.fillRect(66, 266, 1068, 72)
+  ctx.strokeStyle = rule
+  ctx.lineWidth = 1
+  ctx.strokeRect(66.5, 266.5, 1067, 71)
+  finance.forEach(([label, value], i) => {
+    const start = 66 + i * 267
+    if (i) line(start + 0.5, 278, start + 0.5, 326)
+    print(label, start + 133.5, 292, 240, 16, slate, 600, sans, 'center')
+    print(value, start + 133.5, 326, 240, 30, ink, 620, serif, 'center')
+  })
+
+  print('AI revenue share', 75, 366, 224, 20, ink, 650)
   const series = [
     { label: company, color: gold, values: run.quarters.map(q => q.labs.spacex.share), dashed: false },
     { label: 'Google', color: '#2563EB', values: run.quarters.map(q => q.labs.google.share), dashed: false },
@@ -220,7 +241,7 @@ export function renderCard(ctx: CanvasRenderingContext2D, state: Scenario, resul
     { label: 'Anthropic', color: '#C26D3A', values: run.quarters.map(q => q.labs.anthropic.share), dashed: false },
   ]
   let legendRight = 1122
-  const left = 142, right = 1118, top = 355, bottom = 456
+  const left = 142, right = 1118, top = 384, bottom = 468
   const ceiling = Math.ceil(10 * Math.max(...series.flatMap(s => s.values))) / 10
   const x = (i: number) => left + i * (right - left) / (run.quarters.length - 1)
   const y = (value: number) => bottom - value / ceiling * (bottom - top)
@@ -229,16 +250,16 @@ export function renderCard(ctx: CanvasRenderingContext2D, state: Scenario, resul
     print(Math.round(v * 100) + '%', 124, y(v) + 5, 50, 15, slate, 500, sans, 'right')
   }
   run.quarters.forEach((q, i) => {
-    if (i % 4 === 0) print(String(q.year), x(i + 1.5), 487, 80, 16, slate, 500, sans, 'center')
+    if (i % 4 === 0) print(String(q.year), x(i + 1.5), 494, 80, 16, slate, 500, sans, 'center')
   })
   // Draw the primary line last to keep it visible at crossings.
   for (const { label, color, values, dashed } of series.reverse()) {
     ctx.font = '500 16px ' + sans
     const labelWidth = ctx.measureText(label).width
-    print(label, legendRight, 326, 170, 16, ink, 500, sans, 'right')
+    print(label, legendRight, 365, 170, 16, ink, 500, sans, 'right')
     legendRight -= labelWidth + 10
     ctx.setLineDash(dashed ? [6, 5] : [])
-    line(legendRight - 24, 320, legendRight, 320, color, 3)
+    line(legendRight - 24, 359, legendRight, 359, color, 3)
     legendRight -= 49
     ctx.beginPath()
     values.forEach((v, i) => i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v)))

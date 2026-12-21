@@ -248,11 +248,11 @@ test('preview metadata uses the current public origin, honors SITE_URL and rejec
   const { previewOrigin, previewImage } = await import('../src/lib/preview.ts')
   const proxy = new Headers({host:'localhost:3001','x-forwarded-host':'demo.example.org, internal','x-forwarded-proto':'https, http'})
   const asset = (url, headers) => previewImage(previewOrigin(url,headers))
-  assert.equal(asset(undefined,proxy),'https://demo.example.org/og-card.png')
-  assert.equal(asset('https://share.example.org/site?q=1',proxy),'https://share.example.org/og-card.png')
-  assert.equal(asset('',new Headers({host:'localhost:3001'})),'http://localhost:3001/og-card.png')
-  assert.equal(asset(undefined,new Headers({host:'example.org','x-forwarded-host':'user@bad.org'})),'https://example.org/og-card.png')
-  assert.equal(asset(),'/og-card.png')
+  assert.equal(asset(undefined,proxy),'https://demo.example.org/og-card-v2.png')
+  assert.equal(asset('https://share.example.org/site?q=1',proxy),'https://share.example.org/og-card-v2.png')
+  assert.equal(asset('',new Headers({host:'localhost:3001'})),'http://localhost:3001/og-card-v2.png')
+  assert.equal(asset(undefined,new Headers({host:'example.org','x-forwarded-host':'user@bad.org'})),'https://example.org/og-card-v2.png')
+  assert.equal(asset(),'/og-card-v2.png')
   for(const url of ['https://user:password@example.org','file:///tmp','javascript:alert(1)']){
     assert.throws(()=>asset(url,proxy), /SITE_URL/)
   }

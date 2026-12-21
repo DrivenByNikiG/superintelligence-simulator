@@ -21,5 +21,5 @@ export function previewOrigin(siteURL?:string, request?:Pick<Headers,'get'>):URL
 }
 
 export function previewImage(origin?:URL){
-  return origin?new URL('/og-card.png',origin).href:'/og-card.png'
+  return origin?new URL('/og-card-v2.png',origin).href:'/og-card-v2.png'
 }
