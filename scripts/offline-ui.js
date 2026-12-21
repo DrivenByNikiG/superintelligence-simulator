@@ -139,7 +139,7 @@ function updateTogglePanel(){
 }
 function score(){
   const {run,grid}=current,x=run.final.labs.spacex
-  const {counts,finance,wins}=outlookMetrics(run,grid)
+  const {counts,exit,finance,wins}=outlookMetrics(run,grid)
   const sensitivity=orbitalSensitivity(state.values,state.mode==='standalone'?'standalone':'merged',run)
   const metric=([title,n])=>'<div><span>'+title+'</span><b>'+escape(n)+'</b></div>'
   const comparisonLines=benchmarkLines(grid,run.flipYear).map(({name,score,flip})=>
@@ -154,8 +154,10 @@ function score(){
   el('scores').innerHTML='<div class="score-top"><strong>'+(state.mode==='standalone'?'SpaceX':'SpaceX + Tesla')+' outlook</strong>'+distress+jump+'<span>81 scenarios · 2027 Q1 – 2036 Q4</span></div>'+strip+
     '<div class="metrics"><div class="counts" role="group" aria-label="81 scenarios by capability margin">'+counts.map(metric).join('')+
     '<p>'+wins.map(([title,n])=>'<span>'+title+' <strong>'+n+'<small> / '+grid.total+'</small></strong></span>').join('')+'</p></div>'+
-    '<div class="finance" role="group" aria-label="2027 to 2036 single-run financials">'+finance.map(metric).join('')+'<p>'+npvNote+
-    ' <strong title="The limit applies to new borrowing. Falling EBITDA can push the ratio higher.">'+state.values.net_debt_ebitda_limit+'× borrowing limit</strong></p></div></div>'+
+    '<div class="finance" role="group" aria-label="2036 exit scale and 2027 to 2036 single-run financials">'+
+    '<div class="finance-exit" role="group" aria-label="SpaceX 2036 exit business scale">'+exit.map(metric).join('')+'</div>'+
+    '<div class="finance-history" role="group" aria-label="2027 to 2036 single-run financials">'+finance.map(metric).join('')+'<p>'+npvNote+
+    ' <strong title="The limit applies to new borrowing. Falling EBITDA can push the ratio higher.">'+state.values.net_debt_ebitda_limit+'× borrowing limit</strong></p></div></div></div>'+
     '<div class="outlook-sensitivity"><div class="finance-context">'+financingContext(run,state.values).map(line=>'<p>'+escape(line)+'</p>').join('')+
     '</div><div class="orbital-cost">'+sensitivityTable('Orbital cost sensitivity',sensitivity,'orbital-sensitivity')+'</div></div>'+
     '<div class="outlook-details" role="group" aria-label="2036 Q4"><span>Capability flip <b>'+(run.flipYear??'Never')+'</b>'+(run.flipYear&&run.final.capabilityLeader!=='spacex'?'<small>Lead later lost</small>':'')+'</span>'+

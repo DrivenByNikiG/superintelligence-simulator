@@ -1,0 +1,32 @@
+The Superintelligence Simulator
+All Rights Reserved — Audit Only
+
+Copyright © 2026 Driven by Niki G / Nikolay Georgiev. All rights reserved.
+
+PERMITTED
+You may view the simulator and its published source code, and you may read,
+audit, verify and reproduce its calculations and results for the purpose of
+checking them.
+
+NOT PERMITTED
+Without the prior written permission of the copyright holder, you may not:
+  - copy or reproduce the code, design, text, data compilation or assets of
+    this project, in whole or in part;
+  - redistribute, republish, mirror or host it, or any part of it;
+  - modify it or create derivative works based on it;
+  - use it, or any part of it, commercially.
+
+No license, express or implied, is granted except for the permissions stated
+above. To request permission, contact Driven by Niki G (@DrivenByNikiG on X).
+
+THIRD-PARTY COMPONENTS
+This project uses third-party open-source packages listed in package.json,
+including Next.js, React and React DOM (MIT), Recharts (MIT), lucide-react
+(ISC), and the Inter and Source Serif 4 fonts via @fontsource-variable
+(SIL Open Font License 1.1). Those packages remain under their own licenses,
+and nothing in this file changes the rights granted by those licenses.
+
+DISCLAIMER
+This is an independent model. It is not affiliated with, endorsed by or
+sponsored by ARK Invest or any listed company. Scenario projections are not
+financial advice.

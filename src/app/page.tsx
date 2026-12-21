@@ -120,7 +120,7 @@ export default function Home(){
       <p>{gridNote(values.orbital_delay_years)}</p>
     </Fold>
     <div id="baseline"><BaselineAuditTable mode={mode} values={values} grid={grid} run={run} standalone={comparison?.run}/></div>
-    <footer><strong>@DrivenByNikiG</strong><span>Engine v2.3.2 · Inputs as of December 19, 2026 · Scenario projections</span><OpenCode/></footer>
+    <footer><strong>@DrivenByNikiG</strong><span>Engine v2.3.2 · Inputs as of December 19, 2026 · Scenario projections</span><OpenCode/><small className="legal">Independent model · Not affiliated with ARK Invest or listed companies · Not financial advice.</small></footer>
     <div role="status" className={notice&&notice!=='Link copied'?'toast':'sr-only'}>{notice}</div>
   </main>
 }

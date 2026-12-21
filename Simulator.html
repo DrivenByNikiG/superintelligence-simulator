@@ -123,7 +123,16 @@ a{color:#745319;text-decoration:underline;text-underline-offset:3px}
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   align-items:end;gap:6px 12px;min-width:0;padding:0 clamp(14px,2.4cqw,24px)
 }
-.metrics .finance{border-left:1px solid var(--line);grid-template-columns:1fr 1fr 1.14fr}
+.metrics .finance{border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:stretch;gap:0}
+.metrics .finance>.finance-exit,.metrics .finance>.finance-history{
+  display:grid;grid-template-columns:1fr 1.24fr 1.02fr;align-items:end;gap:6px 12px;min-width:0
+}
+.metrics .finance>.finance-history{border-top:1px solid var(--line);margin-top:9px;padding-top:8px}
+.metrics .finance>.finance-exit>div,.metrics .finance>.finance-history>div{display:grid;gap:3px;min-width:0;align-content:end}
+.metrics .finance .finance-exit b{font-size:clamp(25px,3.4cqw,39px);line-height:1.2;color:var(--ink)}
+.metrics .finance .finance-exit>div:first-child b{color:#895e14}
+.metrics .finance .finance-history span{font-size:clamp(10.5px,1.15cqw,11.5px)}
+.metrics .finance .finance-history b{font-size:clamp(19px,2.5cqw,29px);line-height:1.25;color:#3a3f47}
 .metrics>div>div{display:grid;gap:3px;min-width:0}
 .metrics>div>div span{font-size:clamp(11px,1.25cqw,12px);color:var(--slate);font-weight:540;line-height:1.25;text-wrap:balance}
 .metrics b{font-weight:560;font-size:clamp(29px,3.7cqw,41px);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
@@ -179,15 +188,18 @@ a{color:#745319;text-decoration:underline;text-underline-offset:3px}
   .outlook-sensitivity{grid-template-columns:minmax(0,1fr)}
   .orbital-cost{border-left:0}
   .finance-context{font-size:12px}
-  .metrics .finance{border:0;border-top:1px solid var(--line);padding-top:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .metrics .finance b{font-size:clamp(20px,5.45cqw,29px);line-height:1.12}
+  .metrics .finance{border:0;border-top:1px solid var(--line);padding-top:10px}
+  .metrics .finance>.finance-exit,.metrics .finance>.finance-history{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px}
+  .metrics .finance .finance-exit b{font-size:clamp(21px,6cqw,30px);line-height:1.12}
+  .metrics .finance .finance-history b{font-size:clamp(17px,4.7cqw,24px);line-height:1.12}
   .outlook-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .outlook-details>span{flex-direction:column;align-items:start}
 }
 @container (max-width:460px){
   .orbital-cost .sensitivity :is(td,th){padding:4px 3px;font-size:10.5px}
   .orbital-cost .sensitivity [aria-current=true]>:first-child{padding-left:5px}
-  .metrics .finance b{font-size:clamp(16px,5.5cqw,24px)}
+  .metrics .finance .finance-exit b{font-size:clamp(17px,5.6cqw,24px)}
+  .metrics .finance .finance-history b{font-size:clamp(14px,4.5cqw,20px)}
   .outlook-details{grid-template-columns:1fr;font-size:11px;gap:5px}
   .outlook-details>span{flex-direction:row;align-items:baseline}
   .outlook-details b{font-size:12px}
@@ -248,6 +260,7 @@ thead th{color:var(--slate);font-size:12px;background:white;position:sticky;top:
 .note h3{display:inline;margin:0 10px 0 0}
 .note p{margin:7px 0 0}
 footer{padding:22px 0 32px;color:var(--slate);font-size:12px;gap:12px;flex-wrap:wrap}
+footer .legal{flex-basis:100%;text-align:center;font-size:11.5px;line-height:1.55;color:var(--slate);text-wrap:balance}
 .toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#111318;color:white;border-radius:8px;padding:12px 18px;box-shadow:0 3px 14px #18131830;z-index:25}
 @container (max-width:735px){
   .benchmark{gap:6px 0}
@@ -292,6 +305,7 @@ footer{padding:22px 0 32px;color:var(--slate);font-size:12px;gap:12px;flex-wrap:
   footer{display:grid;grid-template-columns:1fr auto;gap:3px 12px}
   footer span{grid-column:1/-1;grid-row:2;line-height:1.6;font-size:11px}
   footer .open-code{grid-column:2;grid-row:1;font-size:12px}
+  footer .legal{grid-column:1/-1;grid-row:3;margin-top:6px;font-size:11px;line-height:1.6}
   .action{font-size:12px;padding:9px 10px;gap:5px}
   .modes{width:100%;align-items:stretch}.modes button{font-size:11px;flex:1;padding:8px 4px}
   .presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:13px}
@@ -1138,7 +1152,7 @@ body:has(#model-dialog[open]){overflow:hidden}
 <details class="card fold" id="audit"><summary><div><h2>2026 baseline audit</h2><p>4-way toggle sensitivity · 2026 balances and model assumptions</p></div><span>⌄</span></summary>
   <div class="fold-body"><div id="toggle-sensitivity"></div><div class="tabs" id="companies"></div><p>Cash and debt use September 30, 2026 balances. Anthropic’s opening cash includes November IPO proceeds on a pro forma basis. Expand a citation for the source and any estimates.</p><div class="scroll audit" id="entries"></div><div class="note" id="method"></div><div id="equity-audit"></div></div>
 </details>
-<footer><strong>@DrivenByNikiG</strong><span>Engine v2.3.2 · Inputs as of December 19, 2026 · Scenario projections</span><a class="open-code" href="https://github.com/DrivenByNikiG/superintelligence-simulator" target="_blank" rel="noopener noreferrer">Open Code <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></footer>
+<footer><strong>@DrivenByNikiG</strong><span>Engine v2.3.2 · Inputs as of December 19, 2026 · Scenario projections</span><a class="open-code" href="https://github.com/DrivenByNikiG/superintelligence-simulator" target="_blank" rel="noopener noreferrer">Open Code <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a><small class="legal">Independent model · Not affiliated with ARK Invest or listed companies · Not financial advice.</small></footer>
 <dialog id="model-dialog" aria-labelledby="model-title">
   <div class="model-inner">
     <header class="model-titlebar">
@@ -4467,6 +4481,11 @@ function outlookMetrics(run    ,grid     ) {
       [verdictLabels.contested+' ±5%',grid.contested],
       [verdictLabels.clearRival,grid.clearRival]
     ],
+    exit:[
+      ['2036 revenue run rate',formatCash(sx.revenue*4)+'/yr'],
+      ['2036 EBITDA',formatCash(sx.ebitdaTTM)+'/yr'],
+      ['2036 cash',formatCash(sx.cash)]
+    ],
     finance:[
       ['Cumulative FCF',formatCash(sx.cumulativeFCF)],
       ['NPV',formatCash(sx.npv)],
@@ -5515,7 +5534,7 @@ function updateTogglePanel(){
 }
 function score(){
   const {run,grid}=current,x=run.final.labs.spacex
-  const {counts,finance,wins}=outlookMetrics(run,grid)
+  const {counts,exit,finance,wins}=outlookMetrics(run,grid)
   const sensitivity=orbitalSensitivity(state.values,state.mode==='standalone'?'standalone':'merged',run)
   const metric=([title,n])=>'<div><span>'+title+'</span><b>'+escape(n)+'</b></div>'
   const comparisonLines=benchmarkLines(grid,run.flipYear).map(({name,score,flip})=>
@@ -5530,8 +5549,10 @@ function score(){
   el('scores').innerHTML='<div class="score-top"><strong>'+(state.mode==='standalone'?'SpaceX':'SpaceX + Tesla')+' outlook</strong>'+distress+jump+'<span>81 scenarios · 2027 Q1 – 2036 Q4</span></div>'+strip+
     '<div class="metrics"><div class="counts" role="group" aria-label="81 scenarios by capability margin">'+counts.map(metric).join('')+
     '<p>'+wins.map(([title,n])=>'<span>'+title+' <strong>'+n+'<small> / '+grid.total+'</small></strong></span>').join('')+'</p></div>'+
-    '<div class="finance" role="group" aria-label="2027 to 2036 single-run financials">'+finance.map(metric).join('')+'<p>'+npvNote+
-    ' <strong title="The limit applies to new borrowing. Falling EBITDA can push the ratio higher.">'+state.values.net_debt_ebitda_limit+'× borrowing limit</strong></p></div></div>'+
+    '<div class="finance" role="group" aria-label="2036 exit scale and 2027 to 2036 single-run financials">'+
+    '<div class="finance-exit" role="group" aria-label="SpaceX 2036 exit business scale">'+exit.map(metric).join('')+'</div>'+
+    '<div class="finance-history" role="group" aria-label="2027 to 2036 single-run financials">'+finance.map(metric).join('')+'<p>'+npvNote+
+    ' <strong title="The limit applies to new borrowing. Falling EBITDA can push the ratio higher.">'+state.values.net_debt_ebitda_limit+'× borrowing limit</strong></p></div></div></div>'+
     '<div class="outlook-sensitivity"><div class="finance-context">'+financingContext(run,state.values).map(line=>'<p>'+escape(line)+'</p>').join('')+
     '</div><div class="orbital-cost">'+sensitivityTable('Orbital cost sensitivity',sensitivity,'orbital-sensitivity')+'</div></div>'+
     '<div class="outlook-details" role="group" aria-label="2036 Q4"><span>Capability flip <b>'+(run.flipYear??'Never')+'</b>'+(run.flipYear&&run.final.capabilityLeader!=='spacex'?'<small>Lead later lost</small>':'')+'</span>'+

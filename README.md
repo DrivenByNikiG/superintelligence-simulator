@@ -182,3 +182,9 @@ The five main sliders, Apollo toggle and 46 advanced controls are editable. The 
 - **Merger.** Tesla contributes $45.447B of cash, $9.523B of debt and 0.4 GW once. Integration drag lasts six quarters. Terafab relief defaults to 5 GW/year (0–25). Megapack Grid Share Advantage defaults to 2 GW/year (0–10). Both operate inside the shared Earth power limit. Research edge persistence defaults to 40% and applies to every lab.
 
 The OpenAI opening GW control preserves the 3.8 default and 10 maximum alongside 0.2 increments from 1.5. Shared URLs reject invalid values and preserve deliberate resets within a preset. Regenerate the standalone file and the preset report together after any model change.
+
+## License and disclaimer
+
+Copyright © 2026 Driven by Niki G / Nikolay Georgiev. All rights reserved. The source is published for viewing and audit only; see [LICENSE](LICENSE) for the permitted uses and restrictions. Third-party open-source packages listed in `package.json` keep their own MIT, ISC or OFL licenses.
+
+The Superintelligence Simulator is an independent model. It is not affiliated with, endorsed by or sponsored by ARK Invest or any listed company. ARK’s published 81-scenario results are used only as an external public benchmark and as inspiration for the comparison. Scenario projections are not financial advice.

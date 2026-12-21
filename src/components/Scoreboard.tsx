@@ -15,7 +15,7 @@ const flip=(n:number|null)=>n??'Never'
 export function Scoreboard({result,values,merged,standalone}:{result:Result;values:Parameters;merged:boolean;standalone?:Run}) {
   const {run,grid}=result
   const x=run.final.labs.spacex
-  const {counts,finance,wins}=outlookMetrics(run,grid)
+  const {counts,exit,finance,wins}=outlookMetrics(run,grid)
   const sensitivity=useMemo(()=>orbitalSensitivity(values,merged?'merged':'standalone',run),[values,merged,run])
   return <section className="card scores" id="scores" aria-label="SpaceX outcomes">
     <div className="score-top"><strong>{merged?'SpaceX + Tesla':'SpaceX'} outlook</strong>
@@ -32,9 +32,14 @@ export function Scoreboard({result,values,merged,standalone}:{result:Result;valu
         {counts.map(([title,value])=><div key={title}><span>{title}</span><b key={value}>{value}</b></div>)}
         <p>{wins.map(([title,n])=><span key={title}>{title} <strong>{n}<small> / {grid.total}</small></strong></span>)}</p>
       </div>
-      <div className="finance" role="group" aria-label="2027 to 2036 single-run financials">
-        {finance.map(([title,value])=><div key={title}><span>{title}</span><b key={value}>{value}</b></div>)}
-        <p>{npvNote} <strong title="The limit applies to new borrowing. Falling EBITDA can push the ratio higher.">{values.net_debt_ebitda_limit}× borrowing limit</strong></p>
+      <div className="finance" role="group" aria-label="2036 exit scale and 2027 to 2036 single-run financials">
+        <div className="finance-exit" role="group" aria-label="SpaceX 2036 exit business scale">
+          {exit.map(([title,value])=><div key={title}><span>{title}</span><b key={value}>{value}</b></div>)}
+        </div>
+        <div className="finance-history" role="group" aria-label="2027 to 2036 single-run financials">
+          {finance.map(([title,value])=><div key={title}><span>{title}</span><b key={value}>{value}</b></div>)}
+          <p>{npvNote} <strong title="The limit applies to new borrowing. Falling EBITDA can push the ratio higher.">{values.net_debt_ebitda_limit}× borrowing limit</strong></p>
+        </div>
       </div>
     </div>
     <div className="outlook-sensitivity">

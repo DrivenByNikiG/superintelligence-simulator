@@ -23,6 +23,11 @@ export function outlookMetrics(run:Run,grid:Grid) {
       [verdictLabels.contested+' ±5%',grid.contested],
       [verdictLabels.clearRival,grid.clearRival]
     ],
+    exit:[
+      ['2036 revenue run rate',formatCash(sx.revenue*4)+'/yr'],
+      ['2036 EBITDA',formatCash(sx.ebitdaTTM)+'/yr'],
+      ['2036 cash',formatCash(sx.cash)]
+    ],
     finance:[
       ['Cumulative FCF',formatCash(sx.cumulativeFCF)],
       ['NPV',formatCash(sx.npv)],
